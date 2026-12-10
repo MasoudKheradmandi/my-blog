@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خطای داخلی سرور (۵۰۰) | ژورنال توسعه وب</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080c10">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-obsidian: #080c10;
+      --bg-elevated: #0f151d;
+      --bg-card: #141c27;
+      --bg-code: #05070a;
+      --text-main: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.32);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(251, 113, 133, 0.36);
+      --amber: #f59e0b;
+      --hairline: rgba(148, 163, 184, 0.14);
+      --hairline-strong: rgba(148, 163, 184, 0.25);
+      --font-sans: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-main);
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(244, 63, 94, 0.12), transparent 70%),
+        radial-gradient(circle at 18% 24%, rgba(16, 185, 129, 0.08), transparent 45%);
+      background-repeat: no-repeat;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--emerald-bright);
+      text-decoration: none;
+      transition: color var(--ease-out), border-color var(--ease-out), background-color var(--ease-out);
+    }
+
+    a:hover {
+      color: var(--text-main);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--emerald-bright);
+      outline-offset: 3px;
+      border-radius: 0.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 76rem;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(8, 12, 16, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.5rem;
+      padding-block: 0.5rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark:hover {
+      color: var(--emerald-bright);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.14));
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    .nav-home-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.65rem;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .nav-home-link:hover {
+      color: var(--emerald-bright);
+      border-color: var(--emerald-border);
+      background-color: var(--emerald-soft);
+    }
+
+    .page-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-block: 2.5rem 4rem;
+    }
+
+    .error-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 1px solid var(--hairline-strong);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(244, 63, 94, 0.14), transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.08), transparent 44%),
+        linear-gradient(160deg, var(--bg-card), var(--bg-elevated));
+      padding: clamp(1.5rem, 4vw, 3.25rem);
+      box-shadow: 0 28px 70px -28px rgba(0, 0, 0, 0.85);
+    }
+
+    .error-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 82%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 82%);
+      pointer-events: none;
+    }
+
+    .error-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .error-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .error-code-badge {
+      font-family: var(--font-mono);
+      font-size: clamp(3.25rem, 8.5vw, 5.4rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--danger) 15%, var(--amber) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 9999px;
+      background-color: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #fecdd3;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background-color: var(--danger);
+    }
+
+    .error-title {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      line-height: 1.38;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .error-desc {
+      margin: 0 0 1.65rem;
+      max-width: 39rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 9999px;
+      border: 0;
+      background-color: var(--emerald);
+      color: #09090b;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--emerald-bright);
+      color: #09090b;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline-strong);
+      background-color: rgba(15, 21, 29, 0.72);
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--emerald-border);
+      background-color: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .error-terminal {
+      border-radius: 1rem;
+      border: 1px solid var(--hairline-strong);
+      background-color: var(--bg-code);
+      overflow: hidden;
+      box-shadow: 0 20px 45px -24px rgba(0, 0, 0, 0.9);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .error-terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.95rem;
+      border-bottom: 1px solid var(--hairline);
+      background-color: rgba(15, 21, 29, 0.85);
+    }
+
+    .error-terminal-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .error-terminal-dots span {
+      width: 0.58rem;
+      height: 0.58rem;
+      border-radius: 50%;
+    }
+
+    .error-terminal-dots span:first-child {
+      background-color: rgba(248, 113, 113, 0.8);
+    }
+
+    .error-terminal-dots span:nth-child(2) {
+      background-color: rgba(251, 191, 36, 0.75);
+    }
+
+    .error-terminal-dots span:nth-child(3) {
+      background-color: rgba(52, 211, 153, 0.75);
+    }
+
+    .error-terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .error-terminal-body {
+      margin: 0;
+      padding: 1.15rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.78;
+      color: var(--text-soft);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .term-err {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .term-warn {
+      color: #fbbf24;
+    }
+
+    .term-ok {
+      color: var(--emerald-bright);
+    }
+
+    .term-muted {
+      color: var(--text-dim);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      background-color: #05070a;
+      padding-block: 1.4rem;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    @media (min-width: 40rem) {
+      .container {
+        padding-inline: 1.5rem;
+      }
+    }
+
+    @media (min-width: 56rem) {
+      .error-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+        gap: 2.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="/" class="brand-mark" aria-label="صفحه اصلی وبلاگ">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+        </span>
+        <span>ژورنال توسعه وب</span>
+      </a>
+      <a href="/" class="nav-home-link">صفحه اصلی</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <section class="error-card" aria-labelledby="error-500-heading">
+        <div class="error-grid">
+          <div>
+            <div class="error-code-row">
+              <span class="error-code-badge" aria-hidden="true">500</span>
+              <span class="status-chip">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>خطای ۵۰۰ • اختلال موقت سرور</span>
+              </span>
+            </div>
+
+            <h1 id="error-500-heading" class="error-title">در پردازش این صفحه مشکلی در سرور رخ داد</h1>
+            <p class="error-desc">
+              مشکل از سمت شما نیست؛ سرور در حال حاضر نتوانست این درخواست را کامل کند.
+              می‌توانید چند لحظه دیگر صفحه را دوباره بارگذاری کنید یا به صفحه اصلی برگردید.
+            </p>
+
+            <div class="error-actions">
+              <button type="button" class="btn-primary" onclick="window.location.reload()">
+                تلاش مجدد ↻
+              </button>
+              <a href="/" class="btn-secondary">بازگشت به صفحه اصلی ←</a>
+            </div>
+          </div>
+
+          <aside class="error-terminal" aria-label="وضعیت سرور">
+            <div class="error-terminal-bar">
+              <div class="error-terminal-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="error-terminal-title">server-health.log</span>
+            </div>
+            <pre class="error-terminal-body"><code><span class="term-ok">$</span> handle_http_request()
+<span class="term-err">× status: 500 Internal Server Error</span>
+<span class="term-warn">! state: temporary_backend_fault</span>
+<span class="term-muted">• client_action: safe to retry</span>
+<span class="term-ok">→</span> fallback: <a href="/" class="term-ok">/</a></code></pre>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-meta">
+      <span>ژورنال توسعه وب • وضعیت اضطراری سرور</span>
+      <a href="/">بازگشت به صفحه اصلی</a>
+    </div>
+  </footer>
+</body>
+</html>

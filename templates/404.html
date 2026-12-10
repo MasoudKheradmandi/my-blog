@@ -1,0 +1,117 @@
+{% extends "blog/base.html" %}
+{% load blog_extras %}
+
+{% block title %}صفحه پیدا نشد (۴۰۴) | {{ site_settings.site_name|default:"ژورنال توسعه وب" }}{% endblock %}
+
+{% block meta_tags %}
+  <meta name="description" content="صفحه یا مقاله درخواستی شما در وب‌سایت یافت نشد.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080c10">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="error-shell" aria-labelledby="error-404-heading">
+    <div class="error-card">
+      <div class="error-grid">
+        <div>
+          <div class="error-code-row">
+            <span class="error-code-badge" aria-hidden="true">404</span>
+            <span class="eyebrow-chip" style="margin-bottom:0">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>خطای ۴۰۴ • مسیر یافت نشد</span>
+            </span>
+          </div>
+
+          <h1 id="error-404-heading" class="error-title">این صفحه اینجا نیست (یا شاید منتقل شده!)</h1>
+          <p class="error-desc">
+            نشانی که دنبال آن هستید در وبلاگ وجود ندارد، حذف شده یا آدرس آن تغییر کرده است.
+            می‌توانید عبارت مورد نظرتان را جستجو کنید یا از تازه‌ترین نوشته‌ها ادامه دهید.
+          </p>
+
+          <form action="{% url 'blog:home' %}#posts-feed" method="get" class="error-search-form" role="search">
+            <label for="error-search-input" class="skip-link">جستجو در مقالات</label>
+            <input
+              id="error-search-input"
+              type="search"
+              name="q"
+              placeholder="جستجو در عنوان و متن مقالات..."
+              class="error-search-input"
+            >
+            <button type="submit" class="error-search-btn">جستجو</button>
+          </form>
+
+          <div class="error-actions">
+            <a href="{% url 'blog:home' %}" class="cta-button">بازگشت به صفحه اصلی ←</a>
+            <a href="{% url 'blog:home' %}#posts-feed" class="error-secondary-btn">مرور آرشیو مقالات</a>
+          </div>
+
+          {% if categories %}
+          <div class="error-topics" aria-label="موضوعات پیشنهادی">
+            <span class="error-topics-label">موضوعات:</span>
+            {% for cat in categories %}
+            <a href="{{ cat.get_absolute_url }}#posts-feed" class="error-topic-pill">
+              <span>{{ cat.name }}</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <aside class="error-terminal" aria-label="جزئیات درخواست">
+          <div class="error-terminal-bar">
+            <div class="error-terminal-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="error-terminal-title">http-router.log</span>
+          </div>
+          <pre class="error-terminal-body"><code><span class="error-term-prompt">$</span> GET <span class="error-term-path">{{ request.path|default:"/unknown"|truncatechars:48 }}</span>
+<span class="error-term-status">→ status: 404 Not Found</span>
+<span class="error-term-muted">• reason: route_not_matched</span>
+<span class="error-term-muted">• tip: check the URL or search below</span>
+<span class="error-term-prompt">✓</span> fallback: <span class="error-term-path">/</span></code></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {% if suggested_posts %}
+  <section class="related-band" aria-labelledby="suggested-posts-heading">
+    <div class="block-header">
+      <h2 id="suggested-posts-heading" class="block-title">تازه‌ترین نوشته‌ها برای ادامه مطالعه</h2>
+      <a href="{% url 'blog:home' %}#posts-feed" class="filter-reset-link">مشاهده همه ←</a>
+    </div>
+
+    <div class="related-grid">
+      {% for item in suggested_posts %}
+      <article class="related-card">
+        <a href="{{ item.get_absolute_url }}" class="related-thumb-box">
+          <img
+            src="{{ item.get_cover_url }}"
+            alt="{{ item.cover_alt }}"
+            width="{{ item.cover_width }}"
+            height="{{ item.cover_height }}"
+            class="related-thumb"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+        <div class="related-body">
+          <div class="feed-top-meta">
+            <a href="{{ item.category.get_absolute_url }}" class="topic-label">{{ item.category.name }}</a>
+            <span class="block-count">{{ item.reading_time_minutes|persian_digits }} دقیقه</span>
+          </div>
+          <h3 class="related-title">
+            <a href="{{ item.get_absolute_url }}">{{ item.title }}</a>
+          </h3>
+          <p class="error-related-excerpt">{{ item.subtitle }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

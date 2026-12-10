@@ -151,6 +151,9 @@ class BlogFrontendAndAnalyticsTests(TestCase):
         self.assertEqual(r1.status_code, 200)
         self.assertContains(r1, 'application/ld+json')
         self.assertContains(r1, 'property="og:title"')
+        self.assertContains(r1, 'class="post-hero-img"')
+        self.assertContains(r1, 'loading="lazy"')
+        self.assertNotContains(r1, 'loading="eager"')
 
         r1_again = c1.get(url)
         self.assertEqual(r1_again.status_code, 200)
@@ -409,3 +412,57 @@ class DashboardAndAdminTests(TestCase):
             self.assertContains(
                 https_res, '<link rel="canonical" href="https://masoudkheradmandi.ir/">'
             )
+
+
+class ErrorPagesTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        SiteSettings.get_solo()
+        cls.staff_user = User.objects.create_user(
+            username="err_editor", password="password123", is_staff=True
+        )
+        cls.author = AuthorProfile.objects.create(
+            user=cls.staff_user, display_name="مسعود"
+        )
+        cls.category = Category.objects.create(name="تست خطا", slug="error-test")
+        cls.published_post = Post.objects.create(
+            title="مقاله پیشنهادی برای صفحه ۴۰۴",
+            subtitle="خلاصه مقاله منتشرشده",
+            category=cls.category,
+            author=cls.author,
+            content="## بخش اول\n\nمتن تست",
+            status=Post.STATUS_PUBLISHED,
+        )
+        cls.draft_post = Post.objects.create(
+            title="پیش‌نویس مخفی در ۴۰۴",
+            subtitle="نباید نمایش داده شود",
+            category=cls.category,
+            author=cls.author,
+            content="متن مخفی",
+            status=Post.STATUS_DRAFT,
+        )
+
+    def test_custom_404_page_renders_with_suggestions_and_noindex(self):
+        with override_settings(DEBUG=False, ALLOWED_HOSTS=["testserver"]):
+            res = self.client.get("/nonexistent-editorial-route/")
+        self.assertEqual(res.status_code, 404)
+        self.assertContains(res, '<meta name="robots" content="noindex, nofollow">', status_code=404)
+        self.assertContains(res, "خطای ۴۰۴", status_code=404)
+        self.assertContains(res, "/nonexistent-editorial-route/", status_code=404)
+        self.assertContains(res, self.published_post.title, status_code=404)
+        self.assertNotContains(res, self.draft_post.title, status_code=404)
+
+    def test_custom_500_page_is_standalone_and_executes_zero_queries(self):
+        from django.test import RequestFactory
+        from blog.views import custom_500
+
+        req = RequestFactory().get("/broken-endpoint/")
+        with self.assertNumQueries(0):
+            res = custom_500(req)
+
+        self.assertEqual(res.status_code, 500)
+        body = res.content.decode("utf-8")
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', body)
+        self.assertIn("خطای ۵۰۰", body)
+        self.assertIn('href="/"', body)
+        self.assertIn("window.location.reload()", body)

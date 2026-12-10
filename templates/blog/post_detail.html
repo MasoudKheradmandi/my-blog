@@ -92,8 +92,8 @@
         width="{{ post.cover_width }}"
         height="{{ post.cover_height }}"
         class="post-hero-img"
-        loading="eager"
-        fetchpriority="high"
+        loading="lazy"
+        decoding="async"
       >
       {% if post.cover_caption %}
       <figcaption class="post-hero-caption">{{ post.cover_caption }}</figcaption>
@@ -263,7 +263,7 @@
 
         <!-- Writer Box -->
         <aside class="writer-box" aria-label="درباره نویسنده">
-          <img src="{{ post.author.avatar_url }}" alt="تصویر {{ post.author.display_name }}" width="64" height="64" class="writer-avatar">
+          <img src="{{ post.author.avatar_url }}" alt="تصویر {{ post.author.display_name }}" width="64" height="64" class="writer-avatar" loading="lazy" decoding="async">
           <div>
             <h2 class="writer-name">{{ post.author.display_name }}</h2>
             <p class="writer-bio">{{ post.author.bio }}</p>
@@ -291,6 +291,7 @@
             height="{{ rel.cover_height }}"
             class="related-thumb"
             loading="lazy"
+            decoding="async"
           >
         </a>
         <div class="related-body">

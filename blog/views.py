@@ -13,6 +13,7 @@ from django.db import transaction
 from django.db.models import Count, F, Max, Q, Sum
 from django.http import HttpRequest, HttpResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template import loader
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import timezone
@@ -781,3 +782,39 @@ def robots_txt(request: HttpRequest) -> HttpResponse:
         f"Sitemap: {sitemap_url}\n"
     )
     return HttpResponse(content, content_type="text/plain; charset=utf-8")
+
+
+def custom_404(request: HttpRequest, exception: Exception | None = None) -> HttpResponse:
+    suggested_posts = []
+    categories = []
+    try:
+        suggested_posts = list(
+            Post.objects.filter(status=Post.STATUS_PUBLISHED)
+            .select_related("category")
+            .order_by("-is_featured", "-published_at")[:3]
+        )
+        categories = list(
+            Category.objects.annotate(
+                published_count=Count("posts", filter=Q(posts__status=Post.STATUS_PUBLISHED))
+            )
+            .filter(published_count__gt=0)
+            .order_by("order", "name")[:6]
+        )
+    except Exception:
+        suggested_posts = []
+        categories = []
+
+    return render(
+        request,
+        "404.html",
+        {
+            "suggested_posts": suggested_posts,
+            "categories": categories,
+        },
+        status=404,
+    )
+
+
+def custom_500(request: HttpRequest) -> HttpResponse:
+    html = loader.get_template("500.html").render({})
+    return HttpResponse(html, status=500, content_type="text/html; charset=utf-8")

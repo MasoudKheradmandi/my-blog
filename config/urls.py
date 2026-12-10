@@ -26,3 +26,6 @@ else:
             {"document_root": settings.MEDIA_ROOT},
         ),
     ]
+
+handler404 = "blog.views.custom_404"
+handler500 = "blog.views.custom_500"
