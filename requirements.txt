@@ -1,0 +1,7 @@
+Django==6.1.2
+beautifulsoup4==4.14.3
+markdown-it-py==3.0.0
+pillow==12.1.1
+jdatetime==6.1.1
+gunicorn==23.0.0
+whitenoise==6.9.0

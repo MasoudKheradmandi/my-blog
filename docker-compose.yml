@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    container_name: django-weblog
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./data:/app/data
+      - ./media:/app/media
+    environment:
+      DJANGO_DEBUG: "False"
+      DJANGO_DB_PATH: "/app/data/db.sqlite3"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "http://localhost:8002,http://127.0.0.1:8002"
+      DJANGO_SECURE_SSL_REDIRECT: "False"
+      DJANGO_SESSION_COOKIE_SECURE: "False"
+      DJANGO_CSRF_COOKIE_SECURE: "False"
+      DJANGO_SECURE_HSTS_SECONDS: "0"

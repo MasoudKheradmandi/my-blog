@@ -1,0 +1,390 @@
+/* Rich Editorial Studio Widget Styles (works in both Dashboard and Django Admin) */
+.rich-studio {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 1rem;
+  background-color: #0b1017;
+  overflow: hidden;
+  direction: rtl;
+  font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, system-ui, sans-serif;
+  color: #f1f5f9;
+}
+
+.rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  background-color: #0f151d;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.rich-toolbar-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-inline-end: 0.5rem;
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.rich-toolbar-modes {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+  background-color: #080c10;
+  padding: 0.2rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.rich-btn,
+.rich-mode-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background-color: #141c27;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.6rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.rich-btn:hover {
+  border-color: rgba(52, 211, 153, 0.45);
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.rich-btn--accent {
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #6ee7b7;
+}
+
+.rich-btn--media {
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+.rich-btn--media:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+
+.rich-mode-btn {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  padding: 0.28rem 0.65rem;
+}
+
+.rich-mode-btn.is-active {
+  background-color: #10b981;
+  color: #09090b;
+}
+
+/* Drawer Modal inside Editor */
+.rich-drawer {
+  padding: 0.9rem 1rem;
+  background-color: #121a24;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.rich-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  color: #34d399;
+  font-size: 0.9rem;
+}
+
+.rich-drawer-close {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #141c27;
+  color: #cbd5e1;
+  border-radius: 0.4rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  cursor: pointer;
+}
+
+.rich-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.rich-drawer-field label {
+  display: block;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.rich-drawer-field input,
+.rich-drawer-field select,
+.rich-drawer-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.48rem 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background-color: #080c10;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.rich-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rich-insert-btn {
+  border: 0;
+  background-color: #10b981;
+  color: #09090b;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 0.48rem 1rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.rich-insert-btn:hover {
+  background-color: #34d399;
+}
+
+.rich-upload-status {
+  font-size: 0.8rem;
+  color: #7dd3fc;
+}
+
+/* Split Workspace */
+.rich-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 28rem;
+}
+
+.rich-workspace.is-split {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 64rem) {
+  .rich-workspace.is-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rich-workspace.is-write .rich-preview-pane {
+  display: none;
+}
+
+.rich-workspace.is-preview .rich-input-pane {
+  display: none;
+}
+
+.rich-input-pane {
+  display: flex;
+  flex-direction: column;
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.rich-editor-textarea {
+  width: 100% !important;
+  min-height: 30rem;
+  flex: 1;
+  box-sizing: border-box;
+  padding: 1rem 1.15rem !important;
+  border: 0 !important;
+  outline: none !important;
+  resize: vertical;
+  background-color: #080c10 !important;
+  color: #f1f5f9 !important;
+  font-family: "Vazirmatn", ui-monospace, SFMono-Regular, monospace !important;
+  font-size: 0.94rem !important;
+  line-height: 1.85 !important;
+}
+
+.rich-preview-pane {
+  display: flex;
+  flex-direction: column;
+  background-color: #080c10;
+  max-height: 44rem;
+  overflow-y: auto;
+}
+
+.rich-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background-color: #0d131b;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.rich-reading-badge {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.rich-preview-surface {
+  padding: 1.25rem 1.4rem;
+  max-width: 100% !important;
+  color: #cbd5e1;
+}
+
+.rich-preview-empty {
+  color: #64748b;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* Self-contained prose fallback inside Admin where style.css may not load */
+.rich-preview-surface .toc-card {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.85rem;
+  background-color: #0f151d;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-inline-start: 3px solid #10b981;
+}
+.rich-preview-surface .toc-title {
+  margin: 0 0 0.5rem;
+  color: #34d399;
+  font-weight: 800;
+}
+.rich-preview-surface .prose-body {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #cbd5e1;
+}
+.rich-preview-surface .prose-body h2 {
+  color: #f1f5f9;
+  font-size: 1.35rem;
+  margin: 1.8rem 0 0.75rem;
+}
+.rich-preview-surface .prose-body h3 {
+  color: #f1f5f9;
+  font-size: 1.12rem;
+}
+.rich-preview-surface .prose-body h4 {
+  color: #34d399;
+}
+.rich-preview-surface .note-callout {
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.8rem;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: #d1fae5;
+}
+.rich-preview-surface .note-callout strong {
+  display: block;
+  color: #34d399;
+  margin-bottom: 0.25rem;
+}
+.rich-preview-surface .note-callout--info {
+  background-color: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #e0f2fe;
+}
+.rich-preview-surface .note-callout--info strong { color: #7dd3fc; }
+.rich-preview-surface .note-callout--warn {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fef3c7;
+}
+.rich-preview-surface .note-callout--warn strong { color: #fbbf24; }
+.rich-preview-surface .code-block {
+  margin: 1.25rem 0;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background-color: #05070a;
+  overflow: hidden;
+}
+.rich-preview-surface .code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  background-color: #0b1017;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  direction: ltr;
+}
+.rich-preview-surface .code-block-dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.rich-preview-surface .code-block-dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #334155;
+}
+.rich-preview-surface pre {
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  color: #e4e4e7;
+}
+.rich-preview-surface .prose-figure,
+.rich-preview-surface .video-figure {
+  margin: 1.25rem 0;
+  padding: 0.55rem;
+  border-radius: 0.85rem;
+  background-color: #0f151d;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.rich-preview-surface .prose-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+}
+.rich-preview-surface figcaption {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 0.45rem;
+}
+.rich-preview-surface .media-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.rich-preview-surface details {
+  margin: 0.85rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: #0f151d;
+}
+.rich-preview-surface summary {
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  cursor: pointer;
+}
+.rich-preview-surface .details-body {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}

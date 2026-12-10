@@ -1,1 +1,0 @@
-hugo new content/posts/Transaction/index.md

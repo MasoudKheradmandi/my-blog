@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="تصویر شاخص HTML معنایی">
+  <defs>
+    <linearGradient id="d4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c10"/>
+      <stop offset="60%" stop-color="#0f151d"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#d4)"/>
+  <circle cx="920" cy="180" r="220" fill="#6366f1" fill-opacity="0.16"/>
+  <rect x="170" y="155" width="860" height="440" rx="26" fill="#080c10" fill-opacity="0.92" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="600" y="335" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="60" font-weight="800">&lt;article&gt; • &lt;main&gt;</text>
+  <rect x="300" y="390" width="600" height="20" rx="10" fill="#10b981" fill-opacity="0.45"/>
+  <rect x="380" y="435" width="440" height="20" rx="10" fill="#38bdf8" fill-opacity="0.28"/>
+  <rect x="450" y="480" width="300" height="20" rx="10" fill="#818cf8" fill-opacity="0.22"/>
+</svg>

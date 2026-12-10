@@ -1,0 +1,64 @@
+<div class="rich-studio" data-rich-studio data-preview-url="{{ preview_url }}" data-upload-url="{{ upload_url }}">
+  <div class="rich-toolbar" role="toolbar" aria-label="ابزارهای نگارش پیشرفته مقاله">
+    <div class="rich-toolbar-group">
+      <button type="button" class="rich-btn" data-action="h2" title="تیتر بخش اصلی (خودکار به فهرست مطالب اضافه می‌شود)">H2</button>
+      <button type="button" class="rich-btn" data-action="h3" title="زیرتیتر">H3</button>
+      <button type="button" class="rich-btn" data-action="h4" title="تیتر کوچک">H4</button>
+    </div>
+
+    <div class="rich-toolbar-group">
+      <button type="button" class="rich-btn" data-action="bold" title="متن ضخیم"><strong>B</strong></button>
+      <button type="button" class="rich-btn" data-action="mark" title="هایلایت متن (mark)">هایلایت</button>
+      <button type="button" class="rich-btn" data-action="inline-code" title="کد درون‌خطی">کد</button>
+      <button type="button" class="rich-btn" data-action="kbd" title="کلید کیبورد (kbd)">kbd</button>
+      <button type="button" class="rich-btn" data-action="abbr" title="اصطلاح با توضیح مخفف (abbr)">abbr</button>
+      <button type="button" class="rich-btn" data-action="link" title="لینک">لینک</button>
+      <button type="button" class="rich-btn" data-action="quote" title="نقل‌قول با منبع">نقل‌قول</button>
+    </div>
+
+    <div class="rich-toolbar-group">
+      <button type="button" class="rich-btn rich-btn--accent" data-modal="code" title="بلوک کد با نام فایل و هدر">بلوک کد</button>
+      <button type="button" class="rich-btn rich-btn--accent" data-modal="callout" title="باکس نکته / اطلاعیه / هشدار">باکس نکته</button>
+      <button type="button" class="rich-btn rich-btn--accent" data-action="table" title="جدول واکنش‌گرا">جدول</button>
+      <button type="button" class="rich-btn rich-btn--accent" data-modal="faq" title="آکاردئون پرسش و پاسخ">پرسش‌وپاسخ</button>
+      <button type="button" class="rich-btn rich-btn--accent" data-action="dl" title="لیست تعاریف (واژه‌نامه)">واژه‌نامه</button>
+    </div>
+
+    <div class="rich-toolbar-group">
+      <button type="button" class="rich-btn rich-btn--media" data-modal="figure" title="آپلود یا درج تصویر با زیرنویس">تصویر</button>
+      <button type="button" class="rich-btn rich-btn--media" data-modal="gallery" title="گالری دوتایی تصاویر">گالری ۲تایی</button>
+      <button type="button" class="rich-btn rich-btn--media" data-modal="video" title="ویدیو (آپلود MP4 یا لینک آپارات / یوتیوب)">ویدیو</button>
+    </div>
+
+    <div class="rich-toolbar-modes" role="group" aria-label="حالت نمایش ویرایشگر">
+      <button type="button" class="rich-mode-btn is-active" data-mode="split">کد + پیش‌نمایش</button>
+      <button type="button" class="rich-mode-btn" data-mode="write">فقط ویرایش</button>
+      <button type="button" class="rich-mode-btn" data-mode="preview">فقط پیش‌نمایش</button>
+    </div>
+  </div>
+
+  <!-- Interactive Builder Drawer -->
+  <div class="rich-drawer" hidden data-rich-drawer>
+    <div class="rich-drawer-head">
+      <strong data-drawer-title>افزودن بلوک</strong>
+      <button type="button" class="rich-drawer-close" data-drawer-close aria-label="بستن">✕</button>
+    </div>
+    <div class="rich-drawer-body" data-drawer-body></div>
+  </div>
+
+  <div class="rich-workspace is-split" data-rich-workspace>
+    <div class="rich-input-pane">
+      <textarea name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>{% if widget.value %}{{ widget.value }}{% endif %}</textarea>
+    </div>
+
+    <div class="rich-preview-pane" data-preview-pane>
+      <div class="rich-preview-bar">
+        <span>پیش‌نمایش زنده ظاهر مقاله</span>
+        <span class="rich-reading-badge" data-reading-badge>—</span>
+      </div>
+      <div class="rich-preview-surface prose-col" data-preview-output>
+        <p class="rich-preview-empty">برای مشاهده پیش‌نمایش زنده، متن مقاله را بنویسید...</p>
+      </div>
+    </div>
+  </div>
+</div>

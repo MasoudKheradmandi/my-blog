@@ -1,0 +1,243 @@
+{% extends "blog/dashboard/base_dashboard.html" %}
+{% load blog_extras %}
+
+{% block title %}{% if is_create %}نوشتن مقاله جدید{% else %}ویرایش: {{ post.title }}{% endif %} | استودیو نویسندگی{% endblock %}
+
+{% block extra_head %}
+{{ form.media }}
+{% endblock %}
+
+{% block content %}
+<div class="dash-header-row">
+  <div>
+    <h1 class="dash-h1">{% if is_create %}نوشتن مقاله جدید با استودیو غنی{% else %}ویرایش مقاله{% endif %}</h1>
+    <p class="dash-subtitle">از نوار ابزار استودیو برای افزودن بلوک کد، باکس نکته، جدول، پرسش و پاسخ، تصویر، گالری دوتایی و ویدیو استفاده کنید و خروجی را زنده ببینید.</p>
+  </div>
+  <div class="dash-actions">
+    {% if not is_create and post %}
+    <a href="{{ post.get_absolute_url }}{% if post.status != 'published' %}?preview=1{% endif %}" target="_blank" class="dash-btn-sm">مشاهده در سایت ↗</a>
+    {% endif %}
+    <a href="{% url 'blog:dashboard_home' %}" class="dash-btn-sm">بازگشت به لیست مقالات</a>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+  <div class="flash-item flash-item--error">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="studio-form-grid">
+    <!-- Main Column -->
+    <div>
+      <div class="studio-card">
+        <div class="studio-field">
+          <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+          {{ form.title }}
+          {{ form.title.errors }}
+        </div>
+
+        <div class="studio-field">
+          <label for="{{ form.subtitle.id_for_label }}">{{ form.subtitle.label }}</label>
+          {{ form.subtitle }}
+          {{ form.subtitle.errors }}
+        </div>
+
+        <div class="studio-field" style="margin-bottom:0">
+          <label for="{{ form.content.id_for_label }}">{{ form.content.label }}</label>
+          {{ form.content }}
+          {{ form.content.errors }}
+        </div>
+      </div>
+
+      <div class="studio-card" id="seo-studio-card">
+        <h2 class="studio-card-title">تنظیمات و بررسی زنده سئو (SERP &amp; Meta)</h2>
+
+        <div class="serp-preview" aria-label="پیش‌نمایش نتیجه جستجو در گوگل">
+          <div class="serp-url" id="serp-preview-url" dir="ltr">example.com/post/...</div>
+          <div class="serp-title" id="serp-preview-title">عنوان مقاله در نتایج گوگل</div>
+          <div class="serp-desc" id="serp-preview-desc">توضیحات متای مقاله در اینجا نمایش داده می‌شود...</div>
+        </div>
+
+        <ul class="seo-checks" id="seo-checklist">
+          <li data-seo-check="title">طول عنوان سئو: <strong id="seo-title-len">۰</strong> کاراکتر (پیشنهادی: ۳۰ تا ۶۵)</li>
+          <li data-seo-check="desc">طول توضیحات متا: <strong id="seo-desc-len">۰</strong> کاراکتر (پیشنهادی: ۸۰ تا ۱۶۰)</li>
+          <li data-seo-check="alt">متن جایگزین تصویر شاخص (Alt)</li>
+          <li data-seo-check="h2">ساختار تیتربندی (وجود حداقل یک تیتر H2 برای فهرست مطالب)</li>
+        </ul>
+
+        <div class="studio-field">
+          <label for="{{ form.slug.id_for_label }}">{{ form.slug.label }}</label>
+          {{ form.slug }}
+          {{ form.slug.errors }}
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.meta_title.id_for_label }}">{{ form.meta_title.label }}</label>
+          {{ form.meta_title }}
+          {{ form.meta_title.errors }}
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.meta_description.id_for_label }}">{{ form.meta_description.label }}</label>
+          {{ form.meta_description }}
+          {{ form.meta_description.errors }}
+        </div>
+        <div class="studio-field" style="margin-bottom:0">
+          <label for="{{ form.canonical_url.id_for_label }}">{{ form.canonical_url.label }}</label>
+          {{ form.canonical_url }}
+          {{ form.canonical_url.errors }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Sidebar Column -->
+    <div>
+      {% if not is_create and post %}
+      <div class="studio-card" style="border-color: var(--amber-border)">
+        <h2 class="studio-card-title">آمار این مقاله تا الان</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem">
+          <div>
+            <span class="kpi-label">دیده شده</span>
+            <strong style="font-size:1.25rem; color:var(--text-main)">{{ post.unique_view_count|persian_digits }} نفر</strong>
+            <span class="metric-sub">{{ post.view_count|persian_digits }} بازدید کل</span>
+          </div>
+          <div>
+            <span class="kpi-label">کامل خوانده شده</span>
+            <strong style="font-size:1.25rem; color:var(--amber-bright)">{{ post.read_count|persian_digits }} نفر</strong>
+            <span class="metric-sub">{{ post.read_rate_percent|persian_digits }}٪ تکمیل مطالعه</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="studio-card">
+        <h2 class="studio-card-title">انتشار و دسته‌بندی</h2>
+        <div class="studio-field">
+          <label for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+          {{ form.status }}
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+          {{ form.category }}
+          {{ form.category.errors }}
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.author.id_for_label }}">{{ form.author.label }}</label>
+          {{ form.author }}
+          {{ form.author.errors }}
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.tags_input.id_for_label }}">{{ form.tags_input.label }}</label>
+          {{ form.tags_input }}
+          <span class="studio-help">{{ form.tags_input.help_text }}</span>
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.reading_time_minutes.id_for_label }}">{{ form.reading_time_minutes.label }}</label>
+          {{ form.reading_time_minutes }}
+          <span class="studio-help">{{ form.reading_time_minutes.help_text }}</span>
+        </div>
+
+        <label class="studio-check-row">
+          {{ form.is_featured }}
+          <span>{{ form.is_featured.label }}</span>
+        </label>
+        <label class="studio-check-row">
+          {{ form.is_editor_pick }}
+          <span>{{ form.is_editor_pick.label }}</span>
+        </label>
+
+        <button type="submit" class="cta-button" style="width:100%; justify-content:center; border:0; cursor:pointer; margin-top:0.75rem">
+          {% if is_create %}ذخیره و ایجاد مقاله{% else %}ذخیره تغییرات مقاله{% endif %}
+        </button>
+      </div>
+
+      <div class="studio-card">
+        <h2 class="studio-card-title">تصویر شاخص مقاله</h2>
+        {% if post and post.get_cover_url %}
+        <img src="{{ post.get_cover_url }}" alt="{{ post.cover_alt }}" style="width:100%; border-radius:0.65rem; margin-bottom:0.85rem; border:1px solid var(--hairline)">
+        {% endif %}
+        <div class="studio-field">
+          <label for="{{ form.cover_image.id_for_label }}">{{ form.cover_image.label }}</label>
+          {{ form.cover_image }}
+          {{ form.cover_image.errors }}
+        </div>
+        <div class="studio-field">
+          <label for="{{ form.cover_alt.id_for_label }}">{{ form.cover_alt.label }}</label>
+          {{ form.cover_alt }}
+        </div>
+        <div class="studio-field" style="margin-bottom:0">
+          <label for="{{ form.cover_caption.id_for_label }}">{{ form.cover_caption.label }}</label>
+          {{ form.cover_caption }}
+        </div>
+      </div>
+
+      {% if recent_assets %}
+      <div class="studio-card">
+        <h2 class="studio-card-title">فایل‌های آپلودشده اخیر</h2>
+        <p class="studio-help" style="margin-bottom:0.5rem">برای کپی کردن مسیر فایل روی آن کلیک کنید:</p>
+        <div class="asset-chips">
+          {% for asset in recent_assets %}
+          <button
+            type="button"
+            class="asset-chip"
+            onclick="navigator.clipboard?.writeText('{{ asset.file.url }}'); this.textContent='کپی شد: {{ asset.title|truncatechars:14 }}'"
+            title="{{ asset.file.url }}"
+          >{{ asset.title|default:asset.file.name|truncatechars:20 }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const titleIn = document.getElementById("id_title");
+  const slugIn = document.getElementById("id_slug");
+  const subtitleIn = document.getElementById("id_subtitle");
+  const metaTitleIn = document.getElementById("id_meta_title");
+  const metaDescIn = document.getElementById("id_meta_description");
+  const altIn = document.getElementById("id_cover_alt");
+  const contentIn = document.getElementById("id_content");
+
+  const serpUrl = document.getElementById("serp-preview-url");
+  const serpTitle = document.getElementById("serp-preview-title");
+  const serpDesc = document.getElementById("serp-preview-desc");
+  const titleLenEl = document.getElementById("seo-title-len");
+  const descLenEl = document.getElementById("seo-desc-len");
+
+  const toFa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const setCheck = (key, ok) => {
+    const el = document.querySelector(`[data-seo-check="${key}"]`);
+    if (el) el.classList.toggle("is-ok", Boolean(ok));
+  };
+
+  const updateSeo = () => {
+    const effTitle = (metaTitleIn?.value || titleIn?.value || "").trim();
+    const effDesc = (metaDescIn?.value || subtitleIn?.value || "").trim();
+    const effSlug = (slugIn?.value || titleIn?.value || "post-slug")
+      .trim()
+      .replace(/\s+/g, "-");
+    const effAlt = (altIn?.value || "").trim();
+    const body = contentIn?.value || "";
+
+    if (serpUrl) serpUrl.textContent = `${window.location.host}/post/${effSlug}/`;
+    if (serpTitle) serpTitle.textContent = effTitle || "عنوان مقاله در نتایج گوگل";
+    if (serpDesc) serpDesc.textContent = effDesc.slice(0, 165) || "توضیحات متای مقاله...";
+
+    if (titleLenEl) titleLenEl.textContent = toFa(effTitle.length);
+    if (descLenEl) descLenEl.textContent = toFa(effDesc.length);
+
+    setCheck("title", effTitle.length >= 25 && effTitle.length <= 70);
+    setCheck("desc", effDesc.length >= 70 && effDesc.length <= 165);
+    setCheck("alt", effAlt.length >= 5);
+    setCheck("h2", /^##\s+\S+/m.test(body) || /<h2[\s>]/i.test(body));
+  };
+
+  [titleIn, slugIn, subtitleIn, metaTitleIn, metaDescIn, altIn, contentIn].forEach((el) => {
+    el?.addEventListener("input", updateSeo);
+  });
+  updateSeo();
+});
+</script>
+{% endblock %}

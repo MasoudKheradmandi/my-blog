@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}داشبورد و استودیو نویسندگی | {{ site_settings.site_name }}{% endblock %}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="dash-body">
+  <header class="dash-topbar">
+    <div class="container dash-topbar-inner">
+      <a href="{% url 'blog:dashboard_home' %}" class="brand-mark">
+        <img src="{% static 'images/myimage.jpg' %}" alt="لوگو" width="34" height="34" class="brand-icon">
+        <span>استودیو {{ site_settings.site_name }}</span>
+      </a>
+
+      {% if request.user.is_authenticated and request.user.is_staff %}
+      <nav class="dash-nav" aria-label="منوی داشبورد">
+        <a href="{% url 'blog:dashboard_home' %}" class="dash-nav-link {% if request.resolver_match.url_name == 'dashboard_home' %}is-active{% endif %}">مقالات و آمار</a>
+        <a href="{% url 'blog:dashboard_post_create' %}" class="dash-nav-link {% if request.resolver_match.url_name == 'dashboard_post_create' %}is-active{% endif %}">+ نوشتن مقاله جدید</a>
+        <a href="{% url 'blog:dashboard_categories' %}" class="dash-nav-link {% if request.resolver_match.url_name == 'dashboard_categories' %}is-active{% endif %}">موضوعات</a>
+        <a href="/admin/" class="dash-nav-link">پنل ادمین جنگو</a>
+        <a href="{% url 'blog:home' %}" class="dash-nav-link">مشاهده وبلاگ ↗</a>
+        <form action="{% url 'blog:dashboard_logout' %}" method="post" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" class="dash-logout-btn">خروج ({{ request.user.username }})</button>
+        </form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="container">
+      {% if messages %}
+      <ul class="flash-list">
+        {% for msg in messages %}
+        <li class="flash-item {% if msg.tags %}flash-item--{{ msg.tags }}{% endif %}">{{ msg }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</body>
+</html>

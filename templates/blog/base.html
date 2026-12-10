@@ -1,0 +1,108 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site_settings.site_title }}{% endblock %}</title>
+  {% block meta_tags %}
+  <meta name="description" content="{{ site_settings.site_description }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#080c10">
+  {% endblock %}
+  <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+  <link rel="alternate" type="application/rss+xml" title="فید RSS {{ site_settings.site_name }}" href="{% url 'blog:rss_feed' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+  <script src="{% static 'js/share.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="{% url 'blog:home' %}" class="brand-mark" aria-label="صفحه اصلی {{ site_settings.site_name }}">
+        <img src="{% static 'images/myimage.jpg' %}" alt="لوگوی {{ site_settings.site_name }}" width="38" height="38" class="brand-icon">
+        <span>{{ site_settings.site_name }}</span>
+        <span class="brand-tag">{{ site_settings.brand_tag }}</span>
+      </a>
+
+      <input type="checkbox" id="menu-check" class="menu-check" aria-label="باز و بسته کردن منو">
+      <label for="menu-check" class="menu-btn" aria-label="منوی ناوبری">
+        <svg class="icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </label>
+
+      <nav class="primary-nav" aria-label="منوی اصلی">
+        <ul class="nav-items">
+          <li>
+            <a href="{% url 'blog:home' %}" class="nav-item-link" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>خانه</a>
+          </li>
+          <li>
+            <a href="{% url 'blog:home' %}#posts-feed" class="nav-item-link">آرشیو مقالات</a>
+          </li>
+          {% if spotlight_nav_post %}
+          <li>
+            <a href="{% url 'blog:post_detail' slug=spotlight_nav_post.slug %}" class="nav-item-link" {% if request.resolver_match.url_name == 'post_detail' and post.slug == spotlight_nav_post.slug %}aria-current="page"{% endif %}>MyCV</a>
+          </li>
+          {% endif %}
+          <li>
+            <a href="{% url 'blog:home' %}#about-journal" class="nav-item-link">درباره وبسایت</a>
+          </li>
+          {% if request.user.is_staff %}
+          <li>
+            <a href="{% url 'blog:dashboard_home' %}" class="nav-item-link">داشبورد نویسنده</a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h2 class="footer-heading">{{ site_settings.site_name }}</h2>
+          <p class="footer-text">{{ site_settings.footer_description }}</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">پیوندها</h2>
+          <ul class="footer-nav">
+            <li><a href="{% url 'blog:home' %}">صفحه اصلی</a></li>
+            <li><a href="{% url 'blog:home' %}#posts-feed">فهرست نوشته‌ها</a></li>
+            {% if spotlight_nav_post %}
+            <li><a href="{% url 'blog:post_detail' slug=spotlight_nav_post.slug %}">MyCV</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">ساختار سئو</h2>
+          <ul class="footer-nav">
+            <li><a href="{% url 'blog:sitemap_xml' %}">نقشه سایت (Sitemap)</a></li>
+            <li><a href="{% url 'blog:robots_txt' %}">فایل Robots.txt</a></li>
+            <li><a href="{% url 'blog:rss_feed' %}">فید RSS مقالات</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>{{ site_settings.footer_copyright }}</span>
+        <span>SQLite + Django • تمرکز بر سرعت و سئو</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

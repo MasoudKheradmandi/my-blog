@@ -1,0 +1,275 @@
+{% extends "blog/base.html" %}
+{% load static blog_extras %}
+
+{% block title %}{{ seo_title }}{% endblock %}
+
+{% block meta_tags %}
+  <meta name="description" content="{{ seo_description }}">
+  <meta name="robots" content="{{ robots_directive }}">
+  <meta name="theme-color" content="#080c10">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if prev_url %}<link rel="prev" href="{{ prev_url }}">{% endif %}
+  {% if next_url %}<link rel="next" href="{{ next_url }}">{% endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="{{ site_settings.site_name }}">
+  <meta property="og:title" content="{{ seo_title }}">
+  <meta property="og:description" content="{{ seo_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image_url }}">
+  <meta property="og:image:alt" content="{{ og_image_alt }}">
+  <meta property="og:image:width" content="{{ og_image_width }}">
+  <meta property="og:image:height" content="{{ og_image_height }}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title }}">
+  <meta name="twitter:description" content="{{ seo_description }}">
+  <meta name="twitter:image" content="{{ og_image_url }}">
+  <meta name="twitter:image:alt" content="{{ og_image_alt }}">
+  <script type="application/ld+json">{{ json_ld_str|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% if spotlight_post and page_obj.number == 1 and not is_filtered %}
+  <!-- Spotlight Feature (Hero + Primary H1) -->
+  <section class="spotlight-section" aria-labelledby="spotlight-heading">
+    <div class="spotlight-grid">
+      <div>
+        <span class="eyebrow-chip">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>پرونده ویژه هفته • {{ spotlight_post.category.name }}</span>
+        </span>
+
+        <h1 id="spotlight-heading" class="spotlight-title">
+          <a href="{{ spotlight_post.get_absolute_url }}">{{ spotlight_post.title }}</a>
+        </h1>
+
+        <p class="spotlight-summary">{{ spotlight_post.subtitle }}</p>
+
+        <div class="meta-strip">
+          <span>نویسنده: <strong>{{ spotlight_post.author.display_name }}</strong></span>
+          <span>•</span>
+          <time datetime="{{ spotlight_post.published_at|date:'Y-m-d' }}">{{ spotlight_post.published_at|jalali_date }}</time>
+          <span>•</span>
+          <span>{{ spotlight_post.reading_time_minutes|persian_digits }} دقیقه مطالعه</span>
+        </div>
+
+        <div class="spotlight-actions">
+          <a href="{{ spotlight_post.get_absolute_url }}" class="cta-button">خواندن مقاله کامل ←</a>
+          <a
+            href="{{ spotlight_post.get_absolute_url }}#share-post"
+            class="share-chip-btn"
+            data-native-share
+            data-share-title="{{ spotlight_post.title }}"
+            data-share-url="{{ request.scheme }}://{{ request.get_host }}{{ spotlight_post.get_absolute_url }}"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span>اشتراک‌گذاری</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="{{ spotlight_post.get_absolute_url }}" class="spotlight-media" aria-label="مشاهده مقاله {{ spotlight_post.title }}">
+        <img
+          src="{{ spotlight_post.get_cover_url }}"
+          alt="{{ spotlight_post.cover_alt }}"
+          width="{{ spotlight_post.cover_width }}"
+          height="{{ spotlight_post.cover_height }}"
+          class="spotlight-img"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </a>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Two-Column Magazine Workspace: Horizontal Post Rows + Sidebar -->
+  <div class="magazine-layout">
+    <section id="posts-feed" aria-labelledby="feed-heading">
+      <div class="block-header">
+        <div>
+          <h{% if is_filtered or page_obj.number > 1 %}1{% else %}2{% endif %} id="feed-heading" class="block-title">
+            {% if active_category %}موضوع: {{ active_category.name }}
+            {% elif active_tag %}برچسب: #{{ active_tag.name }}
+            {% elif search_query %}نتایج جستجو برای «{{ search_query }}»
+            {% else %}تازه‌ترین نوشته‌ها{% endif %}
+          </h{% if is_filtered or page_obj.number > 1 %}1{% else %}2{% endif %}>
+          {% if is_filtered %}
+          <a href="{% url 'blog:home' %}" class="filter-reset-link">نمایش همه مقالات ←</a>
+          {% endif %}
+        </div>
+        <span class="block-count">
+          {% if is_filtered %}
+            {{ filtered_count|persian_digits }} مقاله یافت شد
+          {% else %}
+            {{ total_published_count|persian_digits }} مقاله منتشر شده
+          {% endif %}
+        </span>
+      </div>
+
+      {% if posts %}
+      <div class="feed-list">
+        {% for post in posts %}
+        <article class="feed-row">
+          <a href="{{ post.get_absolute_url }}" class="feed-thumb-wrap">
+            <img
+              src="{{ post.get_cover_url }}"
+              alt="{{ post.cover_alt }}"
+              width="{{ post.cover_width }}"
+              height="{{ post.cover_height }}"
+              class="feed-thumb"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
+          <div class="feed-content">
+            <div class="feed-top-meta">
+              <span class="issue-num">{{ page_obj.start_index|add:forloop.counter0|issue_num }}</span>
+              <a href="{{ post.category.get_absolute_url }}" class="topic-label">{{ post.category.name }}</a>
+            </div>
+            <h3 class="feed-title">
+              <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+            </h3>
+            <p class="feed-excerpt">{{ post.subtitle }}</p>
+            <div class="feed-bottom">
+              <div class="feed-date-info">
+                <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|jalali_date }}</time>
+                <span>{{ post.reading_time_minutes|persian_digits }} دقیقه مطالعه</span>
+              </div>
+              <div class="feed-actions">
+                <a
+                  href="{{ post.get_absolute_url }}#share-post"
+                  class="share-chip-btn"
+                  aria-label="اشتراک‌گذاری مقاله {{ post.title }}"
+                  data-native-share
+                  data-share-title="{{ post.title }}"
+                  data-share-url="{{ request.scheme }}://{{ request.get_host }}{{ post.get_absolute_url }}"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                  <span>اشتراک</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-feed-box">
+        <p>مقاله‌ای با این مشخصات یافت نشد.</p>
+        <a href="{% url 'blog:home' %}" class="cta-button">بازگشت به همه مقالات</a>
+      </div>
+      {% endif %}
+
+      {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pager" aria-label="صفحه‌بندی مقالات">
+        <ul class="pager-list">
+          {% if page_obj.has_previous %}
+          <li>
+            <a href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}#posts-feed" class="pager-link" rel="prev">→ قبلی</a>
+          </li>
+          {% endif %}
+
+          {% for num in page_obj.paginator.page_range %}
+          <li>
+            <a
+              href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}page={{ num }}#posts-feed"
+              class="pager-link"
+              {% if num == page_obj.number %}aria-current="page"{% endif %}
+            >{{ num|persian_digits }}</a>
+          </li>
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+          <li>
+            <a href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}#posts-feed" class="pager-link" rel="next">بعدی ←</a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    </section>
+
+    <!-- Sticky Editorial Sidebar -->
+    <aside class="sidebar-stack" aria-label="ستون کناری">
+      <section class="sidebar-panel" aria-labelledby="search-heading">
+        <h2 id="search-heading" class="sidebar-heading">جستجو در مقالات</h2>
+        <form action="{% url 'blog:home' %}#posts-feed" method="get" class="sidebar-search-form">
+          <label for="blog-search-input" class="skip-link">عبارت جستجو</label>
+          <input
+            id="blog-search-input"
+            type="search"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="جستجو در عنوان و متن..."
+            class="sidebar-search-input"
+          >
+          <button type="submit" class="sidebar-search-btn" aria-label="جستجو">بگرد</button>
+        </form>
+      </section>
+
+      <section class="sidebar-panel" aria-labelledby="topics-heading">
+        <h2 id="topics-heading" class="sidebar-heading">موضوعات وبلاگ</h2>
+        <ul class="topic-index">
+          {% for cat in categories %}
+          <li>
+            <a
+              href="{{ cat.get_absolute_url }}#posts-feed"
+              class="topic-row{% if active_category and active_category.pk == cat.pk %} is-active{% endif %}"
+            >
+              <span>{{ cat.name }}</span>
+              <span class="topic-count">{{ cat.published_count|persian_digits }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {% if editor_picks %}
+      <section class="sidebar-panel" aria-labelledby="picks-heading">
+        <h2 id="picks-heading" class="sidebar-heading">برگزیده‌های سردبیر</h2>
+        <div class="picks-list">
+          {% for pick in editor_picks %}
+          <article class="pick-item">
+            <a href="{{ pick.get_absolute_url }}">
+              <img
+                src="{{ pick.get_cover_url }}"
+                alt="{{ pick.cover_alt }}"
+                width="{{ pick.cover_width }}"
+                height="{{ pick.cover_height }}"
+                class="pick-thumb"
+                loading="lazy"
+              >
+            </a>
+            <h3 class="pick-title">
+              <a href="{{ pick.get_absolute_url }}">{{ pick.title }}</a>
+            </h3>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section id="about-journal" class="sidebar-panel" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="sidebar-heading">درباره ژورنال</h2>
+        <p class="footer-text">{{ site_settings.about_text }}</p>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

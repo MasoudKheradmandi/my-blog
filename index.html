@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO Meta Tags -->
+  <title>ژورنال توسعه وب و سئو | مقالات طراحی، کدنویسی و جنگو</title>
+  <meta name="description" content="ژورنال تخصصی توسعه وب با تمرکز بر سئو فنی، HTML معنایی، طراحی واکنش‌گرا در موبایل و دسکتاپ و بهینه‌سازی سرعت وبلاگ.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="مسعود رضایی">
+  <meta name="theme-color" content="#080c10">
+  <link rel="canonical" href="https://example.com/">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="ژورنال توسعه وب">
+  <meta property="og:title" content="ژورنال توسعه وب و سئو | مقالات طراحی، کدنویسی و جنگو">
+  <meta property="og:description" content="یادداشت‌ها و آموزش‌های عمیق درباره سئو فنی، HTML5، CSS مدرن و سرعت وب.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/images/post-seo-guide.svg">
+  <meta property="og:image:alt" content="تصویر شاخص ژورنال توسعه وب و سئو">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+
+  <!-- Twitter / X Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ژورنال توسعه وب و سئو | مقالات طراحی، کدنویسی و جنگو">
+  <meta name="twitter:description" content="یادداشت‌ها و آموزش‌های عمیق درباره سئو فنی، HTML5، CSS مدرن و سرعت وب.">
+  <meta name="twitter:image" content="https://example.com/assets/images/post-seo-guide.svg">
+  <meta name="twitter:image:alt" content="تصویر شاخص ژورنال توسعه وب و سئو">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "ژورنال توسعه وب",
+    "description": "مقالات تخصصی آموزش HTML، CSS، سئو فنی و توسعه وب با جنگو",
+    "url": "https://example.com/",
+    "inLanguage": "fa-IR",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ژورنال توسعه وب",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://example.com/assets/images/myimage.jpg"
+      }
+    },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا داده‌های ساختاریافته",
+        "url": "https://example.com/post.html",
+        "image": "https://example.com/assets/images/post-seo-guide.svg",
+        "datePublished": "2026-12-10T10:00:00+03:30",
+        "author": {
+          "@type": "Person",
+          "name": "مسعود رضایی"
+        }
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "طراحی واکنش‌گرا برای موبایل و دسکتاپ با CSS Grid و Flexbox",
+        "url": "https://example.com/post.html",
+        "image": "https://example.com/assets/images/post-responsive-css.svg",
+        "datePublished": "2026-12-06T14:30:00+03:30",
+        "author": {
+          "@type": "Person",
+          "name": "مسعود رضایی"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/share.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+  <!-- Editorial Masthead Header (No Signup / Login Forms) -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand-mark" aria-label="صفحه اصلی ژورنال توسعه وب">
+        <img src="assets/images/myimage.jpg" alt="لوگوی ژورنال توسعه وب" width="38" height="38" class="brand-icon">
+        <span>ژورنال توسعه وب</span>
+        <span class="brand-tag">نسخه مهندسی و سئو</span>
+      </a>
+
+      <input type="checkbox" id="menu-check" class="menu-check" aria-label="باز و بسته کردن منو">
+      <label for="menu-check" class="menu-btn" aria-label="منوی ناوبری">
+        <svg class="icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </label>
+
+      <nav class="primary-nav" aria-label="منوی اصلی">
+        <ul class="nav-items">
+          <li><a href="index.html" class="nav-item-link" aria-current="page">خانه</a></li>
+          <li><a href="#posts-feed" class="nav-item-link">آرشیو مقالات</a></li>
+          <li><a href="post.html" class="nav-item-link">مقاله ویژه سئو</a></li>
+          <li><a href="#about-journal" class="nav-item-link">درباره ژورنال</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <!-- Spotlight Feature (Hero + Primary H1) -->
+      <section class="spotlight-section" aria-labelledby="spotlight-heading">
+        <div class="spotlight-grid">
+          <div>
+            <span class="eyebrow-chip">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>پرونده ویژه هفته • سئو فنی</span>
+            </span>
+
+            <h1 id="spotlight-heading" class="spotlight-title">
+              <a href="post.html">راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا اسکیما</a>
+            </h1>
+
+            <p class="spotlight-summary">
+              بررسی دقیق تمام جزئیاتی که قبل از اتصال قالب به جنگو باید در کد HTML رعایت کنید؛ از تگ canonical و Open Graph تا JSON-LD و جلوگیری از پرش تصویر.
+            </p>
+
+            <div class="meta-strip">
+              <span>نویسنده: <strong>مسعود رضایی</strong></span>
+              <span>•</span>
+              <time datetime="2026-12-10">۲۰ آذر ۱۴۰۵</time>
+              <span>•</span>
+              <span>۷ دقیقه مطالعه</span>
+            </div>
+
+            <div class="spotlight-actions">
+              <a href="post.html" class="cta-button">خواندن مقاله کامل ←</a>
+              <a
+                href="post.html#share-post"
+                class="share-chip-btn"
+                data-native-share
+                data-share-title="راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا اسکیما"
+                data-share-url="https://example.com/post.html"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/>
+                  <circle cx="6" cy="12" r="3"/>
+                  <circle cx="18" cy="19" r="3"/>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+                <span>اشتراک‌گذاری</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="post.html" class="spotlight-media" aria-label="مشاهده مقاله راهنمای جامع سئو فنی در HTML">
+            <img
+              src="assets/images/post-seo-guide.svg"
+              alt="تصویر شاخص راهنمای جامع سئو فنی و ساختار متا در HTML"
+              width="1200"
+              height="750"
+              class="spotlight-img"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </a>
+        </div>
+      </section>
+
+      <!-- Two-Column Magazine Workspace: Horizontal Post Rows + Sidebar -->
+      <div class="magazine-layout">
+        <section id="posts-feed" aria-labelledby="feed-heading">
+          <div class="block-header">
+            <h2 id="feed-heading" class="block-title">تازه‌ترین نوشته‌ها</h2>
+            <span class="block-count">۶ مقاله منتشر شده</span>
+          </div>
+
+          <div class="feed-list">
+            <!-- Row 01 -->
+            <article class="feed-row">
+              <a href="post.html" class="feed-thumb-wrap">
+                <img
+                  src="assets/images/post-responsive-css.svg"
+                  alt="طراحی واکنش‌گرا در موبایل و دسکتاپ با CSS Grid"
+                  width="1200"
+                  height="750"
+                  class="feed-thumb"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="feed-content">
+                <div class="feed-top-meta">
+                  <span class="issue-num">01</span>
+                  <span class="topic-label">HTML و CSS</span>
+                </div>
+                <h3 class="feed-title">
+                  <a href="post.html">طراحی واکنش‌گرا برای موبایل و دسکتاپ با CSS Grid و Flexbox</a>
+                </h3>
+                <p class="feed-excerpt">
+                  چگونه یک چیدمان موبایل‌محور بسازیم که بدون وابستگی به فریم‌ورک‌های سنگین، روی گوشی و مانیتور عریض بی‌نقص نمایش داده شود.
+                </p>
+                <div class="feed-bottom">
+                  <div class="feed-date-info">
+                    <time datetime="2026-12-06">۱۶ آذر ۱۴۰۵</time>
+                    <span>۵ دقیقه مطالعه</span>
+                  </div>
+                  <div class="feed-actions">
+                    <a
+                      href="post.html#share-post"
+                      class="share-chip-btn"
+                      aria-label="اشتراک‌گذاری مقاله طراحی واکنش‌گرا"
+                      data-native-share
+                      data-share-title="طراحی واکنش‌گرا برای موبایل و دسکتاپ"
+                      data-share-url="https://example.com/post.html"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                      <span>اشتراک</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 02 -->
+            <article class="feed-row">
+              <a href="post.html" class="feed-thumb-wrap">
+                <img
+                  src="assets/images/post-web-vitals.svg"
+                  alt="بهینه‌سازی سرعت بارگذاری و Core Web Vitals"
+                  width="1200"
+                  height="750"
+                  class="feed-thumb"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="feed-content">
+                <div class="feed-top-meta">
+                  <span class="issue-num">02</span>
+                  <span class="topic-label">سرعت و کارایی</span>
+                </div>
+                <h3 class="feed-title">
+                  <a href="post.html">بهینه‌سازی Core Web Vitals و امتیاز سرعت در وبلاگ‌های مدرن</a>
+                </h3>
+                <p class="feed-excerpt">
+                  تعیین ابعاد دقیق تامنیل‌ها، بارگذاری تنبل و کاهش منابع مسدودکننده رندر برای رسیدن به امتیاز سبز گوگل لایت‌هاوس.
+                </p>
+                <div class="feed-bottom">
+                  <div class="feed-date-info">
+                    <time datetime="2026-12-01">۱۱ آذر ۱۴۰۵</time>
+                    <span>۶ دقیقه مطالعه</span>
+                  </div>
+                  <div class="feed-actions">
+                    <a
+                      href="post.html#share-post"
+                      class="share-chip-btn"
+                      aria-label="اشتراک‌گذاری مقاله بهینه‌سازی Core Web Vitals"
+                      data-native-share
+                      data-share-title="بهینه‌سازی Core Web Vitals و امتیاز سرعت"
+                      data-share-url="https://example.com/post.html"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                      <span>اشتراک</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 03 -->
+            <article class="feed-row">
+              <a href="post.html" class="feed-thumb-wrap">
+                <img
+                  src="assets/images/post-semantic-html.svg"
+                  alt="کاربرد تگ‌های معنایی HTML5 در قالب‌های جنگو"
+                  width="1200"
+                  height="750"
+                  class="feed-thumb"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="feed-content">
+                <div class="feed-top-meta">
+                  <span class="issue-num">03</span>
+                  <span class="topic-label">بک‌اند و جنگو</span>
+                </div>
+                <h3 class="feed-title">
+                  <a href="post.html">چرا HTML معنایی برای موتورهای جستجو و قالب‌های جنگو حیاتی است؟</a>
+                </h3>
+                <p class="feed-excerpt">
+                  کاربرد صحیح تگ‌های main، article، time و nav در خزش بهتر گوگل و ساختار تمیز تمپلیت‌های Django.
+                </p>
+                <div class="feed-bottom">
+                  <div class="feed-date-info">
+                    <time datetime="2026-11-26">۶ آذر ۱۴۰۵</time>
+                    <span>۴ دقیقه مطالعه</span>
+                  </div>
+                  <div class="feed-actions">
+                    <a
+                      href="post.html#share-post"
+                      class="share-chip-btn"
+                      aria-label="اشتراک‌گذاری مقاله HTML معنایی"
+                      data-native-share
+                      data-share-title="چرا HTML معنایی برای موتورهای جستجو حیاتی است؟"
+                      data-share-url="https://example.com/post.html"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                      <span>اشتراک</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 04 -->
+            <article class="feed-row">
+              <a href="post.html" class="feed-thumb-wrap">
+                <img
+                  src="assets/images/post-typography.svg"
+                  alt="تایپوگرافی استاندارد فارسی در تم دارک"
+                  width="1200"
+                  height="750"
+                  class="feed-thumb"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="feed-content">
+                <div class="feed-top-meta">
+                  <span class="issue-num">04</span>
+                  <span class="topic-label">رابط کاربری</span>
+                </div>
+                <h3 class="feed-title">
+                  <a href="post.html">اصول تایپوگرافی خوانا در تم تاریک برای وبلاگ‌های فارسی</a>
+                </h3>
+                <p class="feed-excerpt">
+                  انتخاب کنتراست صحیح بین متن و پس‌زمینه تیره، عرض ستون مطالعه و ارتفاع خط استاندارد برای خوانایی طولانی‌مدت.
+                </p>
+                <div class="feed-bottom">
+                  <div class="feed-date-info">
+                    <time datetime="2026-11-20">۳۰ آبان ۱۴۰۵</time>
+                    <span>۵ دقیقه مطالعه</span>
+                  </div>
+                  <div class="feed-actions">
+                    <a
+                      href="post.html#share-post"
+                      class="share-chip-btn"
+                      aria-label="اشتراک‌گذاری مقاله تایپوگرافی در تم تاریک"
+                      data-native-share
+                      data-share-title="اصول تایپوگرافی خوانا در تم تاریک"
+                      data-share-url="https://example.com/post.html"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                      <span>اشتراک</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 05 -->
+            <article class="feed-row">
+              <a href="post.html" class="feed-thumb-wrap">
+                <img
+                  src="assets/images/post-seo-guide.svg"
+                  alt="تگ‌های Open Graph برای پیش‌نمایش در شبکه‌های اجتماعی"
+                  width="1200"
+                  height="750"
+                  class="feed-thumb"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="feed-content">
+                <div class="feed-top-meta">
+                  <span class="issue-num">05</span>
+                  <span class="topic-label">سئو فنی</span>
+                </div>
+                <h3 class="feed-title">
+                  <a href="post.html">چک‌لیست Open Graph برای پیش‌نمایش حرفه‌ای لینک در تلگرام و X</a>
+                </h3>
+                <p class="feed-excerpt">
+                  نحوه تنظیم ابعاد تصویر شاخص، عنوان و توضیحات اختصاصی تا هنگام اشتراک‌گذاری پست‌ها کارت پیش‌نمایش کامل نمایش داده شود.
+                </p>
+                <div class="feed-bottom">
+                  <div class="feed-date-info">
+                    <time datetime="2026-11-14">۲۴ آبان ۱۴۰۵</time>
+                    <span>۴ دقیقه مطالعه</span>
+                  </div>
+                  <div class="feed-actions">
+                    <a
+                      href="post.html#share-post"
+                      class="share-chip-btn"
+                      aria-label="اشتراک‌گذاری مقاله چک‌لیست Open Graph"
+                      data-native-share
+                      data-share-title="چک‌لیست Open Graph برای پیش‌نمایش حرفه‌ای"
+                      data-share-url="https://example.com/post.html"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                      <span>اشتراک</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="pager" aria-label="صفحه‌بندی مقالات">
+            <ul class="pager-list">
+              <li><a href="index.html" class="pager-link" aria-current="page">۱</a></li>
+              <li><a href="index.html?page=2" class="pager-link">۲</a></li>
+              <li><a href="index.html?page=3" class="pager-link">۳</a></li>
+              <li><a href="index.html?page=2" class="pager-link" rel="next">بعدی ←</a></li>
+            </ul>
+          </nav>
+        </section>
+
+        <!-- Sticky Editorial Sidebar -->
+        <aside class="sidebar-stack" aria-label="ستون کناری">
+          <section class="sidebar-panel" aria-labelledby="topics-heading">
+            <h2 id="topics-heading" class="sidebar-heading">موضوعات وبلاگ</h2>
+            <ul class="topic-index">
+              <li>
+                <a href="#posts-feed" class="topic-row">
+                  <span>سئو فنی و اسکیما</span>
+                  <span class="topic-count">۱۲</span>
+                </a>
+              </li>
+              <li>
+                <a href="#posts-feed" class="topic-row">
+                  <span>HTML5 و CSS مدرن</span>
+                  <span class="topic-count">۹</span>
+                </a>
+              </li>
+              <li>
+                <a href="#posts-feed" class="topic-row">
+                  <span>بهینه‌سازی سرعت</span>
+                  <span class="topic-count">۶</span>
+                </a>
+              </li>
+              <li>
+                <a href="#posts-feed" class="topic-row">
+                  <span>بک‌اند و جنگو</span>
+                  <span class="topic-count">۸</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="sidebar-panel" aria-labelledby="picks-heading">
+            <h2 id="picks-heading" class="sidebar-heading">برگزیده‌های سردبیر</h2>
+            <div class="picks-list">
+              <article class="pick-item">
+                <a href="post.html">
+                  <img src="assets/images/post-seo-guide.svg" alt="راهنمای سئو فنی" width="1200" height="750" class="pick-thumb" loading="lazy">
+                </a>
+                <h3 class="pick-title">
+                  <a href="post.html">راهنمای جامع سئو فنی در HTML و JSON-LD</a>
+                </h3>
+              </article>
+
+              <article class="pick-item">
+                <a href="post.html">
+                  <img src="assets/images/post-web-vitals.svg" alt="بهبود سرعت Core Web Vitals" width="1200" height="750" class="pick-thumb" loading="lazy">
+                </a>
+                <h3 class="pick-title">
+                  <a href="post.html">کاهش LCP به زیر یک ثانیه در صفحات محتوایی</a>
+                </h3>
+              </article>
+
+              <article class="pick-item">
+                <a href="post.html">
+                  <img src="assets/images/post-typography.svg" alt="اصول تایپوگرافی فارسی" width="1200" height="750" class="pick-thumb" loading="lazy">
+                </a>
+                <h3 class="pick-title">
+                  <a href="post.html">تایپوگرافی فارسی و کنتراست در تم تاریک</a>
+                </h3>
+              </article>
+            </div>
+          </section>
+
+          <section id="about-journal" class="sidebar-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="sidebar-heading">درباره ژورنال</h2>
+            <p class="footer-text">
+              اینجا بدون شلوغی و تبلیغات، تجربه‌های عملی در طراحی رابط کاربری استاندارد، سئو فنی و توسعه وب با جنگو منتشر می‌شود.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h2 class="footer-heading">ژورنال توسعه وب</h2>
+          <p class="footer-text">
+            معماری سبک، تم تاریک چشم‌نواز، سازگار با موبایل و دسکتاپ و آماده اتصال به بک‌اند جنگو.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">پیوندها</h2>
+          <ul class="footer-nav">
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="#posts-feed">فهرست نوشته‌ها</a></li>
+            <li><a href="post.html">مقاله نمونه</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">ساختار سئو</h2>
+          <ul class="footer-nav">
+            <li><a href="sitemap.xml">نقشه سایت (Sitemap)</a></li>
+            <li><a href="robots.txt">فایل Robots.txt</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>© ۱۴۰۵ ژورنال توسعه وب — طراحی شده با HTML5 و CSS3 خالص</span>
+        <span>بدون فرم ثبت‌نام • تمرکز بر سرعت و سئو</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

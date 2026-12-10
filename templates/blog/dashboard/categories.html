@@ -1,0 +1,69 @@
+{% extends "blog/dashboard/base_dashboard.html" %}
+{% load blog_extras %}
+
+{% block title %}مدیریت موضوعات | استودیو نویسندگی{% endblock %}
+
+{% block content %}
+<div class="dash-header-row">
+  <div>
+    <h1 class="dash-h1">مدیریت موضوعات وبلاگ</h1>
+    <p class="dash-subtitle">موضوعات در منوی کناری صفحه اصلی و لینک مسیر مقاله نمایش داده می‌شوند.</p>
+  </div>
+  <a href="{% url 'blog:dashboard_home' %}" class="dash-btn-sm">بازگشت به داشبورد</a>
+</div>
+
+<div class="studio-form-grid">
+  <div class="dash-table-card">
+    <table class="dash-table" style="min-width: 28rem">
+      <thead>
+        <tr>
+          <th>نام موضوع</th>
+          <th>نامک (Slug)</th>
+          <th>ترتیب</th>
+          <th>تعداد مقالات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+        <tr>
+          <td><strong>{{ cat.name }}</strong></td>
+          <td dir="ltr"><code>{{ cat.slug }}</code></td>
+          <td>{{ cat.order|persian_digits }}</td>
+          <td>{{ cat.post_count|persian_digits }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align:center; padding:1.5rem">موضوعی ثبت نشده است.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="studio-card">
+    <h2 class="studio-card-title">افزودن موضوع جدید</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="studio-field">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+      </div>
+      <div class="studio-field">
+        <label for="{{ form.slug.id_for_label }}">{{ form.slug.label }}</label>
+        {{ form.slug }}
+        {{ form.slug.errors }}
+      </div>
+      <div class="studio-field">
+        <label for="{{ form.order.id_for_label }}">{{ form.order.label }}</label>
+        {{ form.order }}
+      </div>
+      <div class="studio-field">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+        {{ form.description }}
+      </div>
+      <button type="submit" class="cta-button" style="width:100%; justify-content:center; border:0; cursor:pointer">
+        ایجاد موضوع
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

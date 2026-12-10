@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>{{ home_url }}</loc>
+    {% if home_lastmod %}<lastmod>{{ home_lastmod|date:"c" }}</lastmod>{% endif %}
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  {% for cat in categories %}
+  <url>
+    <loc>{{ request.scheme }}://{{ request.get_host }}{{ cat.get_absolute_url }}</loc>
+    {% if cat.latest_updated %}<lastmod>{{ cat.latest_updated|date:"c" }}</lastmod>{% endif %}
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  {% endfor %}
+  {% for tag in tags %}
+  <url>
+    <loc>{{ request.scheme }}://{{ request.get_host }}{{ tag.get_absolute_url }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  {% endfor %}
+  {% for post in posts %}
+  <url>
+    <loc>{{ request.scheme }}://{{ request.get_host }}{{ post.get_absolute_url }}</loc>
+    <lastmod>{{ post.updated_at|date:"c" }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>{{ request.scheme }}://{{ request.get_host }}{{ post.get_cover_url }}</image:loc>
+      <image:title>{{ post.title }}</image:title>
+    </image:image>
+  </url>
+  {% endfor %}
+</urlset>

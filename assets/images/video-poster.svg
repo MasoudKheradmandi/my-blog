@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="پیش‌نمایش ویدیوی آموزشی سئو فنی">
+  <defs>
+    <linearGradient id="vpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070a"/>
+      <stop offset="55%" stop-color="#0f151d"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <radialGradient id="vpGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#vpBg)"/>
+  <rect width="1200" height="675" fill="url(#vpGlow)"/>
+  <g stroke="#34d399" stroke-opacity="0.08">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+  </g>
+  <circle cx="600" cy="310" r="76" fill="#080c10" fill-opacity="0.9" stroke="#34d399" stroke-width="3"/>
+  <polygon points="585,278 585,342 640,310" fill="#34d399"/>
+  <text x="600" y="445" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="32" font-weight="800">ویدیوی آموزشی: بررسی ساختار HTML و متا تگ‌ها</text>
+  <text x="600" y="490" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="20">HTML5 Video Player • 1080p • 04:30</text>
+</svg>

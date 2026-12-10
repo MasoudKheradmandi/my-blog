@@ -1,0 +1,312 @@
+{% extends "blog/base.html" %}
+{% load static blog_extras %}
+
+{% block title %}{{ post.effective_meta_title }} | {{ site_settings.site_name }}{% endblock %}
+
+{% block meta_tags %}
+  <meta name="description" content="{{ post.effective_meta_description }}">
+  <meta name="robots" content="{% if post.status == 'published' %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% else %}noindex, nofollow{% endif %}">
+  <meta name="author" content="{{ post.author.display_name }}">
+  <meta name="theme-color" content="#080c10">
+  <link rel="canonical" href="{{ absolute_url }}">
+
+  <!-- Open Graph / Article Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="{{ site_settings.site_name }}">
+  <meta property="og:title" content="{{ post.effective_meta_title }}">
+  <meta property="og:description" content="{{ post.effective_meta_description }}">
+  <meta property="og:url" content="{{ absolute_url }}">
+  <meta property="og:image" content="{{ cover_abs_url }}">
+  <meta property="og:image:alt" content="{{ post.cover_alt }}">
+  <meta property="og:image:width" content="{{ post.cover_width }}">
+  <meta property="og:image:height" content="{{ post.cover_height }}">
+  <meta property="article:published_time" content="{{ post.published_at|default:post.created_at|date:'c' }}">
+  <meta property="article:modified_time" content="{{ post.updated_at|date:'c' }}">
+  <meta property="article:author" content="{{ post.author.display_name }}">
+  <meta property="article:section" content="{{ post.category.name }}">
+  {% for tag in post.tags.all %}
+  <meta property="article:tag" content="{{ tag.name }}">
+  {% endfor %}
+
+  <!-- Twitter / X Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ post.effective_meta_title }}">
+  <meta name="twitter:description" content="{{ post.effective_meta_description }}">
+  <meta name="twitter:image" content="{{ cover_abs_url }}">
+  <meta name="twitter:image:alt" content="{{ post.cover_alt }}">
+
+  <!-- Structured Data: BlogPosting + BreadcrumbList -->
+  <script type="application/ld+json">{{ json_ld_str|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  {% if post.status != 'published' %}
+  <div class="draft-banner" role="status">
+    <span>این مقاله در حالت <strong>پیش‌نویس</strong> است و فقط برای شما (مدیر/نویسنده) نمایش داده می‌شود.</span>
+    <a href="{% url 'blog:dashboard_post_edit' pk=post.pk %}">ویرایش در استودیو ←</a>
+  </div>
+  {% endif %}
+
+  <article data-track-read-url="{% if post.status == 'published' %}{{ track_read_url }}{% endif %}" data-csrf-token="{{ csrf_token }}">
+    <!-- Centered Editorial Header -->
+    <header class="post-header-centered">
+      <nav aria-label="مسیر صفحه">
+        <ol class="crumbs">
+          <li><a href="{% url 'blog:home' %}">خانه</a></li>
+          <li><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></li>
+          <li aria-current="page">{{ post.title }}</li>
+        </ol>
+      </nav>
+
+      <a href="{{ post.category.get_absolute_url }}" class="eyebrow-chip">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>{{ post.category.name }}</span>
+      </a>
+
+      <h1 class="post-h1">{{ post.title }}</h1>
+      <p class="post-subtitle">{{ post.subtitle }}</p>
+
+      <div class="post-byline">
+        <span class="byline-author">
+          <img src="{{ post.author.avatar_url }}" alt="{{ post.author.display_name }}" width="32" height="32" class="byline-avatar">
+          <span>{{ post.author.display_name }}</span>
+        </span>
+        <span>•</span>
+        <span>انتشار: <time datetime="{{ post.published_at|default:post.created_at|date:'c' }}">{{ post.published_at|default:post.created_at|jalali_date }}</time></span>
+        <span>•</span>
+        <span>{{ post.reading_time_minutes|persian_digits }} دقیقه مطالعه</span>
+        {% if request.user.is_staff %}
+        <span>•</span>
+        <a href="{% url 'blog:dashboard_post_edit' pk=post.pk %}" class="byline-edit-link">ویرایش مقاله</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- Wide Cover Image -->
+    <figure class="post-hero-figure">
+      <img
+        src="{{ post.get_cover_url }}"
+        alt="{{ post.cover_alt }}"
+        width="{{ post.cover_width }}"
+        height="{{ post.cover_height }}"
+        class="post-hero-img"
+        loading="eager"
+        fetchpriority="high"
+      >
+      {% if post.cover_caption %}
+      <figcaption class="post-hero-caption">{{ post.cover_caption }}</figcaption>
+      {% endif %}
+    </figure>
+
+    <!-- Sticky Share Rail + Prose Workspace -->
+    <div class="post-workspace">
+      <aside class="share-rail" aria-label="نوار اشتراک‌گذاری سریع">
+        <span class="share-rail-label">اشتراک‌گذاری:</span>
+        <a
+          href="https://t.me/share/url?url={{ absolute_url|urlencode }}&text={{ post.title|urlencode }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rail-btn"
+          aria-label="اشتراک در تلگرام"
+          title="تلگرام"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+        </a>
+        <a
+          href="https://wa.me/?text={{ post.title|urlencode }}%20{{ absolute_url|urlencode }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rail-btn"
+          aria-label="اشتراک در واتساپ"
+          title="واتساپ"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </a>
+        <a
+          href="https://twitter.com/intent/tweet?url={{ absolute_url|urlencode }}&text={{ post.title|urlencode }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rail-btn"
+          aria-label="اشتراک در ایکس"
+          title="ایکس (توییتر)"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/sharing/share-offsite/?url={{ absolute_url|urlencode }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rail-btn"
+          aria-label="اشتراک در لینکدین"
+          title="لینکدین"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="rail-btn"
+          aria-label="کپی کردن لینک مقاله"
+          title="کپی لینک"
+          data-copy-url="{{ absolute_url }}"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- Main Prose Column -->
+      <div class="prose-col">
+        {% if post.toc_json %}
+        <nav class="toc-card" aria-label="فهرست مطالب مقاله">
+          <p class="toc-title">آنچه در این مقاله می‌خوانید:</p>
+          <ol class="toc-list">
+            {% for item in post.toc_json %}
+            <li><a href="#{{ item.id }}">{{ item.text }}</a></li>
+            {% endfor %}
+          </ol>
+        </nav>
+        {% endif %}
+
+        <div class="prose-body" id="article-prose-body">
+          {{ post.content_html|safe }}
+        </div>
+
+        {% if post.tags.all %}
+        <ul class="tags-row" aria-label="برچسب‌های مقاله">
+          {% for tag in post.tags.all %}
+          <li><a href="{{ tag.get_absolute_url }}" class="tag-chip">#{{ tag.name }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <!-- Dedicated Share Panel -->
+        <section id="share-post" class="share-panel" aria-labelledby="share-panel-heading">
+          <h2 id="share-panel-heading" class="share-panel-title">اشتراک‌گذاری این نوشته</h2>
+          <p class="share-panel-desc">اگر این مطلب برایتان مفید بود، آن را با دوستان یا همکاران خود به اشتراک بگذارید:</p>
+
+          <div class="share-btn-row">
+            <a
+              href="https://t.me/share/url?url={{ absolute_url|urlencode }}&text={{ post.title|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="share-pill"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+              <span>تلگرام</span>
+            </a>
+
+            <a
+              href="https://wa.me/?text={{ post.title|urlencode }}%20{{ absolute_url|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="share-pill"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>واتساپ</span>
+            </a>
+
+            <a
+              href="https://twitter.com/intent/tweet?url={{ absolute_url|urlencode }}&text={{ post.title|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="share-pill"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span>ایکس (توییتر)</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url={{ absolute_url|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="share-pill"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span>لینکدین</span>
+            </a>
+
+            <button
+              type="button"
+              class="share-pill"
+              data-copy-url="{{ absolute_url }}"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-copy-label>کپی لینک</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Writer Box -->
+        <aside class="writer-box" aria-label="درباره نویسنده">
+          <img src="{{ post.author.avatar_url }}" alt="تصویر {{ post.author.display_name }}" width="64" height="64" class="writer-avatar">
+          <div>
+            <h2 class="writer-name">{{ post.author.display_name }}</h2>
+            <p class="writer-bio">{{ post.author.bio }}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {% if related_posts %}
+  <!-- Related Articles with Thumbnails -->
+  <section class="related-band" aria-labelledby="related-heading">
+    <div class="block-header">
+      <h2 id="related-heading" class="block-title">مطالب مرتبط</h2>
+    </div>
+
+    <div class="related-grid">
+      {% for rel in related_posts %}
+      <article class="related-card">
+        <a href="{{ rel.get_absolute_url }}" class="related-thumb-box">
+          <img
+            src="{{ rel.get_cover_url }}"
+            alt="{{ rel.cover_alt }}"
+            width="{{ rel.cover_width }}"
+            height="{{ rel.cover_height }}"
+            class="related-thumb"
+            loading="lazy"
+          >
+        </a>
+        <div class="related-body">
+          <a href="{{ rel.category.get_absolute_url }}" class="topic-label">{{ rel.category.name }}</a>
+          <h3 class="related-title">
+            <a href="{{ rel.get_absolute_url }}">{{ rel.title }}</a>
+          </h3>
+          <div class="feed-date-info">
+            <time datetime="{{ rel.published_at|date:'Y-m-d' }}">{{ rel.published_at|jalali_date }}</time>
+            <span>{{ rel.reading_time_minutes|persian_digits }} دقیقه مطالعه</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

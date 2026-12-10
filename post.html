@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO Meta Tags -->
+  <title>راهنمای جامع سئو فنی در HTML | ژورنال توسعه وب</title>
+  <meta name="description" content="آموزش عملی سئو فنی در HTML شامل تگ‌های متا، canonical، Open Graph، داده‌های ساختاریافته JSON-LD و بهینه‌سازی تصاویر برای موتورهای جستجو.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="مسعود رضایی">
+  <meta name="theme-color" content="#080c10">
+  <link rel="canonical" href="https://example.com/post.html">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+
+  <!-- Open Graph / Article Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="ژورنال توسعه وب">
+  <meta property="og:title" content="راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا اسکیما">
+  <meta property="og:description" content="آموزش عملی سئو فنی در HTML شامل تگ‌های متا، canonical، Open Graph و JSON-LD.">
+  <meta property="og:url" content="https://example.com/post.html">
+  <meta property="og:image" content="https://example.com/assets/images/post-seo-guide.svg">
+  <meta property="og:image:alt" content="تصویر شاخص راهنمای جامع سئو فنی در HTML">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="article:published_time" content="2026-12-10T10:00:00+03:30">
+  <meta property="article:modified_time" content="2026-12-10T18:00:00+03:30">
+  <meta property="article:author" content="مسعود رضایی">
+  <meta property="article:section" content="سئو فنی">
+  <meta property="article:tag" content="سئو">
+  <meta property="article:tag" content="HTML5">
+  <meta property="article:tag" content="JSON-LD">
+
+  <!-- Twitter / X Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا اسکیما">
+  <meta name="twitter:description" content="آموزش عملی سئو فنی در HTML شامل تگ‌های متا، canonical، Open Graph و JSON-LD.">
+  <meta name="twitter:image" content="https://example.com/assets/images/post-seo-guide.svg">
+  <meta name="twitter:image:alt" content="تصویر شاخص راهنمای جامع سئو فنی در HTML">
+
+  <!-- Structured Data: BlogPosting + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://example.com/post.html"
+        },
+        "headline": "راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا داده‌های ساختاریافته",
+        "description": "آموزش عملی سئو فنی در HTML شامل تگ‌های متا، canonical، Open Graph و داده‌های ساختاریافته JSON-LD.",
+        "image": [
+          "https://example.com/assets/images/post-seo-guide.svg"
+        ],
+        "datePublished": "2026-12-10T10:00:00+03:30",
+        "dateModified": "2026-12-10T18:00:00+03:30",
+        "inLanguage": "fa-IR",
+        "author": {
+          "@type": "Person",
+          "name": "مسعود رضایی"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ژورنال توسعه وب",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://example.com/assets/images/myimage.jpg"
+          }
+        },
+        "articleSection": "سئو فنی",
+        "keywords": "سئو فنی, HTML5, Open Graph, JSON-LD, وبلاگ"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "خانه",
+            "item": "https://example.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "سئو فنی",
+            "item": "https://example.com/#posts-feed"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "راهنمای جامع سئو فنی در HTML",
+            "item": "https://example.com/post.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/share.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">پرش به متن مقاله</a>
+
+  <!-- Editorial Masthead Header -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand-mark" aria-label="صفحه اصلی ژورنال توسعه وب">
+        <img src="assets/images/myimage.jpg" alt="لوگوی ژورنال توسعه وب" width="38" height="38" class="brand-icon">
+        <span>ژورنال توسعه وب</span>
+        <span class="brand-tag">نسخه مهندسی و سئو</span>
+      </a>
+
+      <input type="checkbox" id="menu-check" class="menu-check" aria-label="باز و بسته کردن منو">
+      <label for="menu-check" class="menu-btn" aria-label="منوی ناوبری">
+        <svg class="icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg class="icon-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </label>
+
+      <nav class="primary-nav" aria-label="منوی اصلی">
+        <ul class="nav-items">
+          <li><a href="index.html" class="nav-item-link">خانه</a></li>
+          <li><a href="index.html#posts-feed" class="nav-item-link">آرشیو مقالات</a></li>
+          <li><a href="post.html" class="nav-item-link" aria-current="page">مقاله ویژه سئو</a></li>
+          <li><a href="index.html#about-journal" class="nav-item-link">درباره ژورنال</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <article>
+        <!-- Centered Editorial Header -->
+        <header class="post-header-centered">
+          <nav aria-label="مسیر صفحه">
+            <ol class="crumbs">
+              <li><a href="index.html">خانه</a></li>
+              <li><a href="index.html#posts-feed">سئو فنی</a></li>
+              <li aria-current="page">راهنمای جامع سئو فنی در HTML</li>
+            </ol>
+          </nav>
+
+          <span class="eyebrow-chip">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>سئو فنی</span>
+          </span>
+
+          <h1 class="post-h1">راهنمای جامع سئو فنی در HTML: از تگ‌های متا تا داده‌های ساختاریافته</h1>
+          <p class="post-subtitle">
+            سئو تنها به تولید محتوا محدود نمی‌شود؛ نحوه چیدمان تگ‌های HTML، متا تگ‌های دقیق و ساختار معنایی صفحه، اولین زبان ارتباطی وبلاگ شما با موتورهای جستجو است.
+          </p>
+
+          <div class="post-byline">
+            <span class="byline-author">
+              <img src="assets/images/author-avatar.svg" alt="مسعود رضایی" width="32" height="32" class="byline-avatar">
+              <span>مسعود رضایی</span>
+            </span>
+            <span>•</span>
+            <span>انتشار: <time datetime="2026-12-10T10:00:00+03:30">۲۰ آذر ۱۴۰۵</time></span>
+            <span>•</span>
+            <span>۷ دقیقه مطالعه</span>
+          </div>
+        </header>
+
+        <!-- Wide Cover Image -->
+        <figure class="post-hero-figure">
+          <img
+            src="assets/images/post-seo-guide.svg"
+            alt="تصویر شاخص راهنمای جامع سئو فنی و ساختار متا در HTML"
+            width="1200"
+            height="750"
+            class="post-hero-img"
+            loading="eager"
+            fetchpriority="high"
+          >
+          <figcaption class="post-hero-caption">
+            ترکیب HTML معنایی، متا تگ‌های دقیق و تصاویر با ابعاد مشخص، پایه سئوی موفق است.
+          </figcaption>
+        </figure>
+
+        <!-- Sticky Share Rail + Prose Workspace -->
+        <div class="post-workspace">
+          <!-- Floating Sticky Share Rail (Desktop Vertical / Mobile Horizontal) -->
+          <aside class="share-rail" aria-label="نوار اشتراک‌گذاری سریع">
+            <span class="share-rail-label">اشتراک‌گذاری:</span>
+            <a
+              href="https://t.me/share/url?url=https%3A%2F%2Fexample.com%2Fpost.html&text=%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%B3%D8%A6%D9%88%20%D9%81%D9%86%DB%8C%20%D8%AF%D8%B1%20HTML"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rail-btn"
+              aria-label="اشتراک در تلگرام"
+              title="تلگرام"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/?text=%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%B3%D8%A6%D9%88%20%D9%81%D9%86%DB%8C%20%D8%AF%D8%B1%20HTML%20https%3A%2F%2Fexample.com%2Fpost.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rail-btn"
+              aria-label="اشتراک در واتساپ"
+              title="واتساپ"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </a>
+            <a
+              href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fexample.com%2Fpost.html&text=%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%B3%D8%A6%D9%88%20%D9%81%D9%86%DB%8C%20%D8%AF%D8%B1%20HTML"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rail-btn"
+              aria-label="اشتراک در ایکس"
+              title="ایکس (توییتر)"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fexample.com%2Fpost.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rail-btn"
+              aria-label="اشتراک در لینکدین"
+              title="لینکدین"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="rail-btn"
+              aria-label="کپی کردن لینک مقاله"
+              title="کپی لینک"
+              data-copy-url="https://example.com/post.html"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </aside>
+
+          <!-- Main Prose Column -->
+          <div class="prose-col">
+            <nav class="toc-card" aria-label="فهرست مطالب مقاله">
+              <p class="toc-title">آنچه در این مقاله می‌خوانید:</p>
+              <ol class="toc-list">
+                <li><a href="#head-tags">تگ‌های پایه و متاهای ضروری در Head</a></li>
+                <li><a href="#semantic-structure">ساختار سلسله‌مراتبی تیترها، لیست تعاریف و نقل‌قول</a></li>
+                <li><a href="#rich-media">گالری تصاویر، ویدیو و پخش‌کننده واکنش‌گرا</a></li>
+                <li><a href="#comparison-table">جدول مقایسه تگ‌های کلیدی سئو</a></li>
+                <li><a href="#faq-section">پرسش‌های متداول (آکاردئون HTML5)</a></li>
+              </ol>
+            </nav>
+
+            <div class="prose-body">
+              <h2 id="head-tags">۱. تگ‌های پایه و متاهای ضروری در بخش Head</h2>
+              <p>
+                اولین چیزی که خزنده‌های گوگل بررسی می‌کنند بخش <code>&lt;head&gt;</code> صفحه است. داشتن یک <code>&lt;title&gt;</code> یکتا (ترجیحاً بین ۴۵ تا ۶۰ کاراکتر) و یک <code>meta description</code> دقیق باعث <mark>افزایش نرخ کلیک (<abbr title="Click-Through Rate">CTR</abbr>)</mark> در نتایج جستجو می‌شود.
+              </p>
+              <p>
+                همچنین تعریف تگ <code>canonical</code> از ایجاد محتوای تکراری در آدرس‌های دارای پارامتر جلوگیری می‌کند و می‌توانید با زدن کلیدهای <kbd>Ctrl</kbd> + <kbd>U</kbd> در مرورگر، خروجی سورس صفحه را بررسی کنید. برای آشنایی با <a href="#comparison-table">جدول کامل تگ‌ها</a> به بخش چهارم بروید.
+              </p>
+
+              <div class="code-block">
+                <div class="code-block-header">
+                  <div class="code-block-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span>templates/blog/post_detail.html</span>
+                </div>
+                <pre><code>&lt;title&gt;{{ post.title }} | ژورنال توسعه وب&lt;/title&gt;
+&lt;meta name="description" content="{{ post.meta_description }}"&gt;
+&lt;link rel="canonical" href="{{ request.build_absolute_uri }}"&gt;
+&lt;meta name="robots" content="index, follow, max-image-preview:large"&gt;</code></pre>
+              </div>
+
+              <h2 id="semantic-structure">۲. ساختار سلسله‌مراتبی تیترها، لیست‌ها و نقل‌قول</h2>
+              <p>
+                در هر صفحه وبلاگ باید دقیقاً یک تگ <code>&lt;h1&gt;</code> برای عنوان اصلی مقاله وجود داشته باشد. بخش‌های بعدی به ترتیب با <code>&lt;h2&gt;</code>، <code>&lt;h3&gt;</code> و <code>&lt;h4&gt;</code> دسته‌بندی می‌شوند.
+              </p>
+
+              <h3>لیست نشانه‌دار و شماره‌دار</h3>
+              <ul>
+                <li>استفاده از <code>&lt;main&gt;</code> برای مشخص کردن محتوای اصلی صفحه</li>
+                <li>استفاده از <code>&lt;article&gt;</code> برای بدنه مستقل هر پست وبلاگ</li>
+                <li>استفاده از <code>&lt;time datetime="..."&gt;</code> برای خوانایی دقیق تاریخ انتشار</li>
+                <li>استفاده از <code>&lt;nav aria-label="..."&gt;</code> برای منو، مسیر راهنما و صفحه‌بندی</li>
+              </ul>
+
+              <h4>واژه‌نامه سریع تگ‌های کاربردی (Definition List)</h4>
+              <dl>
+                <dt>&lt;figure&gt; و &lt;figcaption&gt;</dt>
+                <dd>برای نمایش تصاویر، نمودارها یا ویدیوها همراه با زیرنویس توضیحی استاندارد در سئو.</dd>
+                <dt>&lt;details&gt; و &lt;summary&gt;</dt>
+                <dd>ایجاد بخش پرسش و پاسخ بازشونده بدون نیاز به حتی یک خط جاوااسکریپت.</dd>
+              </dl>
+
+              <blockquote>
+                تگ‌های معنایی نه تنها درک ساختار صفحه را برای موتورهای جستجو آسان می‌کنند، بلکه دسترس‌پذیری سایت را برای صفحه‌خوان‌ها نیز به شکل چشمگیری بالا می‌برند.
+                <footer>— راهنمای استانداردهای وب (MDN Web Docs)</footer>
+              </blockquote>
+
+              <hr>
+
+              <h2 id="rich-media">۳. تصاویر و ویدیو در بدنه مقاله</h2>
+              <p>
+                در این قالب می‌توانید هم تصاویر تکی با کپشن، هم گالری دوتایی کنار هم و هم <strong>ویدیوی HTML5</strong> یا <strong>پخش‌کننده امبد (آپارات و یوتیوب)</strong> را با نسبت تصویر ثابت <ins>۱۶:۹</ins> قرار دهید.
+              </p>
+
+              <!-- Inline Image Figure -->
+              <figure class="prose-figure">
+                <img
+                  src="assets/images/post-responsive-css.svg"
+                  alt="نمونه نمایش تصویر داخل متن مقاله در موبایل و دسکتاپ"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <figcaption>تصویر تکی داخل مقاله با کادر تیره و زیرنویس متمرکز</figcaption>
+              </figure>
+
+              <!-- 2-Column Image Gallery -->
+              <div class="media-gallery">
+                <figure class="prose-figure">
+                  <img
+                    src="assets/images/post-web-vitals.svg"
+                    alt="نمودار بهبود سرعت Core Web Vitals"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <figcaption>تصویر ۱: بهینه‌سازی شاخص LCP</figcaption>
+                </figure>
+
+                <figure class="prose-figure">
+                  <img
+                    src="assets/images/post-semantic-html.svg"
+                    alt="نمودار ساختار معنایی HTML5"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <figcaption>تصویر ۲: معماری تگ‌های معنایی</figcaption>
+                </figure>
+              </div>
+
+              <!-- HTML5 Video Player (+ Embed Container Ready) -->
+              <figure class="video-figure">
+                <video
+                  class="video-player"
+                  controls
+                  preload="metadata"
+                  poster="assets/images/video-poster.svg"
+                  width="1200"
+                  height="675"
+                >
+                  <!-- در جنگو آدرس فایل ویدیو را اینجا قرار دهید:
+                  <source src="{{ post.video.url }}" type="video/mp4">
+                  -->
+                  مرورگر شما از پخش ویدیوی HTML5 پشتیبانی نمی‌کند.
+                </video>
+                <figcaption>
+                  نمونه پخش‌کننده ویدیوی HTML5 با پوستر سفارشی (برای آپارات یا یوتیوب نیز کلاس <code>.video-embed</code> آماده است)
+                </figcaption>
+              </figure>
+
+              <!-- مثال آماده برای ویدیوهای امبد شده (آپارات / یوتیوب):
+              <figure class="video-figure">
+                <div class="video-embed">
+                  <iframe src="https://www.aparat.com/video/video/embed/..." title="ویدیوی آموزشی" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <figcaption>توضیح ویدیوی امبد شده</figcaption>
+              </figure>
+              -->
+
+              <div class="note-callout">
+                <strong>نکته کلیدی برای سرعت بارگذاری تصاویر:</strong>
+                تصویر شاخص بالای صفحه را با <code>loading="eager"</code> و <code>fetchpriority="high"</code> لود کنید، اما برای تامنیل‌ها و تصاویر داخل متن از <code>loading="lazy"</code> استفاده نمایید.
+              </div>
+
+              <div class="note-callout note-callout--info">
+                <strong>نکته سئویی برای ویدیو:</strong>
+                حتماً برای تگ <code>&lt;video&gt;</code> صفت <code>poster</code> و <code>preload="metadata"</code> بگذارید تا قبل از کلیک کاربر، حجم صفحه بالا نرود.
+              </div>
+
+              <div class="note-callout note-callout--warn">
+                <strong>هشدار مهم:</strong>
+                از گذاشتن تصاویر بدون صفت <code>alt</code> یا بدون <code>width</code> و <code>height</code> خودداری کنید تا امتیاز <del>CLS ضعیف</del> به صفر برسد.
+              </div>
+
+              <h2 id="comparison-table">۴. جدول مقایسه تگ‌های کلیدی سئو</h2>
+              <p>
+                جدول زیر روی موبایل به‌صورت خودکار اسکرول افقی نرم می‌گیرد تا ظاهر صفحه به هم نریزد:
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>تگ / متا</th>
+                      <th>محل قرارگیری</th>
+                      <th>کاربرد اصلی در سئو</th>
+                      <th>وضعیت</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>&lt;title&gt;</code></td>
+                      <td>بخش Head</td>
+                      <td>نمایش عنوان صفحه در نتایج گوگل</td>
+                      <td>الزامی</td>
+                    </tr>
+                    <tr>
+                      <td><code>canonical</code></td>
+                      <td>بخش Head</td>
+                      <td>جلوگیری از ایندکس لینک‌های تکراری</td>
+                      <td>الزامی</td>
+                    </tr>
+                    <tr>
+                      <td><code>og:image</code></td>
+                      <td>بخش Head</td>
+                      <td>نمایش تامنیل در تلگرام، واتساپ و لینکدین</td>
+                      <td>بسیار مهم</td>
+                    </tr>
+                    <tr>
+                      <td><code>JSON-LD</code></td>
+                      <td>بخش Head</td>
+                      <td>دریافت Rich Snippet مقاله و مسیر صفحه</td>
+                      <td>پیشرفته</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2 id="faq-section">۵. پرسش‌های متداول (آکاردئون بدون جاوااسکریپت)</h2>
+              <details open>
+                <summary>آیا می‌توانم ویدیوهای آپارات یا یوتیوب را هم در مقاله بگذارم؟</summary>
+                <div class="details-body">
+                  <p>
+                    بله؛ کافی است کد <code>&lt;iframe&gt;</code> را داخل کانتینر <code>&lt;div class="video-embed"&gt;</code> قرار دهید تا به‌صورت خودکار با نسبت ۱۶:۹ در موبایل و دسکتاپ ریسپانسیو شود.
+                  </p>
+                </div>
+              </details>
+
+              <details>
+                <summary>چطور از کلاس‌های گالری و باکس‌های نکته در پنل ادمین جنگو استفاده کنم؟</summary>
+                <div class="details-body">
+                  <p>
+                    اگر از ادیتورهایی مثل CKEditor یا Markdown استفاده می‌کنید، تگ‌های استاندارد مثل <code>table</code>، <code>blockquote</code>، <code>figure</code>، <code>details</code> و <code>pre</code> بدون نیاز به کلاس اضافه استایل می‌گیرند و برای گالری یا باکس نکته می‌توانید کلاس‌های آماده <code>media-gallery</code> و <code>note-callout</code> را بدهید.
+                  </p>
+                </div>
+              </details>
+            </div>
+
+            <!-- Tags -->
+            <ul class="tags-row" aria-label="برچسب‌های مقاله">
+              <li><a href="index.html#posts-feed" class="tag-chip">#سئو_فنی</a></li>
+              <li><a href="index.html#posts-feed" class="tag-chip">#HTML5</a></li>
+              <li><a href="index.html#posts-feed" class="tag-chip">#تم_دارک</a></li>
+              <li><a href="index.html#posts-feed" class="tag-chip">#اسکیما</a></li>
+            </ul>
+
+            <!-- Dedicated Share Panel -->
+            <section id="share-post" class="share-panel" aria-labelledby="share-panel-heading">
+              <h2 id="share-panel-heading" class="share-panel-title">اشتراک‌گذاری این نوشته</h2>
+              <p class="share-panel-desc">اگر این مطلب برایتان مفید بود، آن را با دوستان یا همکاران خود به اشتراک بگذارید:</p>
+
+              <div class="share-btn-row">
+                <a
+                  href="https://t.me/share/url?url=https%3A%2F%2Fexample.com%2Fpost.html&text=%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%B3%D8%A6%D9%88%20%D9%81%D9%86%DB%8C%20%D8%AF%D8%B1%20HTML"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-pill"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 2L11 13"/>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                  </svg>
+                  <span>تلگرام</span>
+                </a>
+
+                <a
+                  href="https://wa.me/?text=%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%B3%D8%A6%D9%88%20%D9%81%D9%86%DB%8C%20%D8%AF%D8%B1%20HTML%20https%3A%2F%2Fexample.com%2Fpost.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-pill"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span>واتساپ</span>
+                </a>
+
+                <a
+                  href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fexample.com%2Fpost.html&text=%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D8%AC%D8%A7%D9%85%D8%B9%20%D8%B3%D8%A6%D9%88%20%D9%81%D9%86%DB%8C%20%D8%AF%D8%B1%20HTML"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-pill"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  <span>ایکس (توییتر)</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fexample.com%2Fpost.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="share-pill"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  <span>لینکدین</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="share-pill"
+                  data-copy-url="https://example.com/post.html"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span data-copy-label>کپی لینک</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Writer Box -->
+            <aside class="writer-box" aria-label="درباره نویسنده">
+              <img src="assets/images/author-avatar.svg" alt="تصویر مسعود رضایی" width="64" height="64" class="writer-avatar">
+              <div>
+                <h2 class="writer-name">مسعود رضایی</h2>
+                <p class="writer-bio">
+                  توسعه‌دهنده وب و علاقه‌مند به معماری تمیز، جنگو و سئو فنی. در این ژورنال تجربه‌های عملی طراحی رابط کاربری سریع و استاندارد را می‌نویسم.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      <!-- Related Articles with Thumbnails -->
+      <section class="related-band" aria-labelledby="related-heading">
+        <div class="block-header">
+          <h2 id="related-heading" class="block-title">مطالب مرتبط</h2>
+        </div>
+
+        <div class="related-grid">
+          <article class="related-card">
+            <a href="post.html" class="related-thumb-box">
+              <img src="assets/images/post-responsive-css.svg" alt="طراحی واکنش‌گرا با CSS Grid" width="1200" height="750" class="related-thumb" loading="lazy">
+            </a>
+            <div class="related-body">
+              <span class="topic-label">HTML و CSS</span>
+              <h3 class="related-title">
+                <a href="post.html">طراحی واکنش‌گرا برای موبایل و دسکتاپ با CSS Grid</a>
+              </h3>
+              <div class="feed-date-info">
+                <time datetime="2026-12-06">۱۶ آذر ۱۴۰۵</time>
+                <span>۵ دقیقه مطالعه</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="related-card">
+            <a href="post.html" class="related-thumb-box">
+              <img src="assets/images/post-web-vitals.svg" alt="بهینه‌سازی Core Web Vitals" width="1200" height="750" class="related-thumb" loading="lazy">
+            </a>
+            <div class="related-body">
+              <span class="topic-label">سرعت و کارایی</span>
+              <h3 class="related-title">
+                <a href="post.html">بهینه‌سازی Core Web Vitals و امتیاز سرعت در وبلاگ‌ها</a>
+              </h3>
+              <div class="feed-date-info">
+                <time datetime="2026-12-01">۱۱ آذر ۱۴۰۵</time>
+                <span>۶ دقیقه مطالعه</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="related-card">
+            <a href="post.html" class="related-thumb-box">
+              <img src="assets/images/post-semantic-html.svg" alt="HTML معنایی در قالب‌های جنگو" width="1200" height="750" class="related-thumb" loading="lazy">
+            </a>
+            <div class="related-body">
+              <span class="topic-label">بک‌اند و جنگو</span>
+              <h3 class="related-title">
+                <a href="post.html">چرا HTML معنایی برای قالب‌های جنگو حیاتی است؟</a>
+              </h3>
+              <div class="feed-date-info">
+                <time datetime="2026-11-26">۶ آذر ۱۴۰۵</time>
+                <span>۴ دقیقه مطالعه</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h2 class="footer-heading">ژورنال توسعه وب</h2>
+          <p class="footer-text">
+            معماری سبک، تم تاریک چشم‌نواز، سازگار با موبایل و دسکتاپ و آماده اتصال به بک‌اند جنگو.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">پیوندها</h2>
+          <ul class="footer-nav">
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="index.html#posts-feed">فهرست نوشته‌ها</a></li>
+            <li><a href="post.html">مقاله نمونه</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">ساختار سئو</h2>
+          <ul class="footer-nav">
+            <li><a href="sitemap.xml">نقشه سایت (Sitemap)</a></li>
+            <li><a href="robots.txt">فایل Robots.txt</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>© ۱۴۰۵ ژورنال توسعه وب — طراحی شده با HTML5 و CSS3 خالص</span>
+        <span>بدون فرم ثبت‌نام • تمرکز بر سرعت و سئو</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

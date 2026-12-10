@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    container_name: django-weblog-prod
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - ./data:/app/data
+      - ./media:/app/media
+    environment:
+      DJANGO_DEBUG: "False"
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}"
+      DJANGO_DB_PATH: "/app/data/db.sqlite3"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-masoudkheradmandi.ir,www.masoudkheradmandi.ir}"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "${DJANGO_CSRF_TRUSTED_ORIGINS:-https://masoudkheradmandi.ir,https://www.masoudkheradmandi.ir}"

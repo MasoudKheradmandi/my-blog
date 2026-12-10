@@ -1,0 +1,131 @@
+{% extends "blog/dashboard/base_dashboard.html" %}
+{% load blog_extras %}
+
+{% block content %}
+<div class="dash-header-row">
+  <div>
+    <h1 class="dash-h1">داشبورد مقالات و آمار مطالعه</h1>
+    <p class="dash-subtitle">تعداد افرادی که هر مقاله را دیده‌اند و کسانی که آن را کامل خوانده‌اند به صورت لحظه‌ای کنار هر مقاله ثبت می‌شود.</p>
+  </div>
+  <a href="{% url 'blog:dashboard_post_create' %}" class="cta-button">+ نوشتن مقاله جدید</a>
+</div>
+
+<section class="kpi-grid" aria-label="خلاصه آمار کل وبلاگ">
+  <div class="kpi-card">
+    <span class="kpi-label">کل مقالات (منتشر / پیش‌نویس)</span>
+    <span class="kpi-value">{{ stats.total_posts|persian_digits }} <small style="font-size:0.85rem;color:var(--text-dim)">({{ stats.published_posts|persian_digits }} / {{ stats.draft_posts|persian_digits }})</small></span>
+  </div>
+  <div class="kpi-card kpi-card--emerald">
+    <span class="kpi-label">کل افراد بازدیدکننده (یکتا)</span>
+    <span class="kpi-value">{{ stats.total_unique_views|persian_digits }} نفر</span>
+  </div>
+  <div class="kpi-card kpi-card--emerald">
+    <span class="kpi-label">کل خوانندگان کامل</span>
+    <span class="kpi-value">{{ stats.total_reads|persian_digits }} نفر</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">نرخ میانگین تکمیل خواندن</span>
+    <span class="kpi-value">{{ stats.avg_read_rate|persian_digits }}٪</span>
+  </div>
+</section>
+
+<form method="get" class="dash-filter-bar">
+  <input type="search" name="q" value="{{ search_query }}" placeholder="جستجو در عنوان مقالات..." class="dash-input">
+  <select name="status" class="dash-select">
+    <option value="">همه وضعیت‌ها</option>
+    <option value="published" {% if status_filter == 'published' %}selected{% endif %}>منتشر شده</option>
+    <option value="draft" {% if status_filter == 'draft' %}selected{% endif %}>پیش‌نویس</option>
+  </select>
+  <select name="category" class="dash-select">
+    <option value="">همه موضوعات</option>
+    {% for cat in categories %}
+    <option value="{{ cat.slug }}" {% if cat_filter == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="sidebar-search-btn">اعمال فیلتر</button>
+  {% if search_query or status_filter or cat_filter %}
+  <a href="{% url 'blog:dashboard_home' %}" class="dash-btn-sm">پاک کردن</a>
+  {% endif %}
+</form>
+
+<div class="dash-table-card">
+  <table class="dash-table">
+    <thead>
+      <tr>
+        <th>مقاله</th>
+        <th>وضعیت</th>
+        <th>دیده شده (چند نفر)</th>
+        <th>خوانده شده (تکمیل مطالعه)</th>
+        <th>تاریخ انتشار</th>
+        <th>عملیات</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+      <tr>
+        <td>
+          <div class="dash-post-cell">
+            <img src="{{ post.get_cover_url }}" alt="{{ post.cover_alt }}" class="dash-post-thumb" width="72" height="45">
+            <div>
+              <a href="{% url 'blog:dashboard_post_edit' pk=post.pk %}" class="dash-post-title">{{ post.title }}</a>
+              <span class="dash-post-meta">{{ post.category.name }} • {{ post.author.display_name }} • {{ post.reading_time_minutes|persian_digits }} دقیقه</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          {% if post.status == 'published' %}
+          <span class="status-badge status-badge--published">منتشر شده</span>
+          {% else %}
+          <span class="status-badge status-badge--draft">پیش‌نویس</span>
+          {% endif %}
+          {% if post.is_featured %}
+          <span class="metric-sub">★ ویژه بالای صفحه</span>
+          {% endif %}
+        </td>
+        <td class="metric-cell">
+          <div class="metric-primary" title="تعداد افراد یکتایی که این مقاله را باز کرده‌اند">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>{{ post.unique_view_count|persian_digits }} نفر</span>
+          </div>
+          <span class="metric-sub">{{ post.view_count|persian_digits }} بار نمایش کل</span>
+        </td>
+        <td class="metric-cell">
+          <div class="metric-primary" title="تعداد افرادی که مقاله را تا انتها مطالعه کرده‌اند">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>{{ post.read_count|persian_digits }} نفر ({{ post.read_rate_percent|persian_digits }}٪)</span>
+          </div>
+          <div class="read-bar" aria-hidden="true">
+            <div class="read-bar-fill" style="width: {{ post.read_rate_percent }}%"></div>
+          </div>
+        </td>
+        <td class="metric-cell">
+          <span>{{ post.published_at|default:post.created_at|jalali_date }}</span>
+        </td>
+        <td>
+          <div class="dash-actions">
+            <a href="{% url 'blog:post_detail' slug=post.slug %}{% if post.status != 'published' %}?preview=1{% endif %}" target="_blank" class="dash-btn-sm">مشاهده</a>
+            <a href="{% url 'blog:dashboard_post_edit' pk=post.pk %}" class="dash-btn-sm">ویرایش</a>
+            <form action="{% url 'blog:dashboard_post_toggle_status' pk=post.pk %}" method="post" style="display:inline">
+              {% csrf_token %}
+              <button type="submit" class="dash-btn-sm">
+                {% if post.status == 'published' %}پیش‌نویس کن{% else %}انتشار{% endif %}
+              </button>
+            </form>
+            <form action="{% url 'blog:dashboard_post_delete' pk=post.pk %}" method="post" style="display:inline" onsubmit="return confirm('آیا از حذف این مقاله مطمئن هستید؟');">
+              {% csrf_token %}
+              <button type="submit" class="dash-btn-sm dash-btn-sm--danger">حذف</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" style="text-align:center; padding:2.5rem; color:var(--text-muted)">
+          هنوز مقاله‌ای ثبت نشده است. اولین مقاله خود را بنویسید!
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

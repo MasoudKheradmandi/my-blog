@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="تصویر شاخص راهنمای جامع سئو فنی">
+  <defs>
+    <linearGradient id="d1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c10"/>
+      <stop offset="55%" stop-color="#0f1722"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <radialGradient id="dg1" cx="72%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#d1)"/>
+  <rect width="1200" height="750" fill="url(#dg1)"/>
+  <g stroke="#34d399" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="300" y1="0" x2="300" y2="750"/>
+    <line x1="600" y1="0" x2="600" y2="750"/>
+    <line x1="900" y1="0" x2="900" y2="750"/>
+  </g>
+  <circle cx="860" cy="340" r="190" fill="none" stroke="#34d399" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="10 10"/>
+  <circle cx="860" cy="340" r="135" fill="#080c10" fill-opacity="0.9" stroke="#34d399" stroke-width="3"/>
+  <text x="860" y="355" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="60" font-weight="800">SEO</text>
+  <rect x="130" y="210" width="470" height="330" rx="22" fill="#080c10" fill-opacity="0.92" stroke="#1e293b" stroke-width="2"/>
+  <text x="175" y="280" fill="#38bdf8" font-family="monospace" font-size="22" font-weight="700">&lt;head&gt; META SCHEMA</text>
+  <rect x="175" y="318" width="360" height="18" rx="9" fill="#e2e8f0" fill-opacity="0.88"/>
+  <rect x="175" y="358" width="290" height="16" rx="8" fill="#64748b" fill-opacity="0.6"/>
+  <rect x="175" y="394" width="330" height="16" rx="8" fill="#64748b" fill-opacity="0.4"/>
+  <rect x="175" y="450" width="175" height="44" rx="22" fill="#10b981"/>
+  <text x="262" y="479" text-anchor="middle" fill="#04120c" font-family="monospace" font-size="18" font-weight="800">JSON-LD 100</text>
+</svg>

@@ -1,0 +1,32 @@
+{% extends "blog/dashboard/base_dashboard.html" %}
+
+{% block title %}ورود به استودیو نویسندگی | {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<div class="login-shell">
+  <h1 class="dash-h1" style="margin-bottom:0.4rem">ورود به داشبورد نویسنده</h1>
+  <p class="dash-subtitle" style="margin-bottom:1.5rem">برای نوشتن مقاله و مشاهده آمار بازدید و خواندن وارد شوید.</p>
+
+  {% if error %}
+  <div class="flash-item flash-item--error" style="margin-bottom:1rem">{{ error }}</div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {% if request.GET.next %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    {% endif %}
+    <div class="studio-field">
+      <label for="id_username">نام کاربری</label>
+      <input type="text" name="username" id="id_username" required autofocus dir="ltr">
+    </div>
+    <div class="studio-field">
+      <label for="id_password">رمز عبور</label>
+      <input type="password" name="password" id="id_password" required dir="ltr">
+    </div>
+    <button type="submit" class="cta-button" style="width:100%; justify-content:center; border:0; cursor:pointer">
+      ورود به داشبورد
+    </button>
+  </form>
+</div>
+{% endblock %}
