@@ -39,7 +39,7 @@
       <div>
         <span class="eyebrow-chip">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>پرونده ویژه هفته • {{ spotlight_post.category.name }}</span>
+          <span>مقاله ویژه هفته • {{ spotlight_post.category.name }}</span>
         </span>
 
         <h1 id="spotlight-heading" class="spotlight-title">
@@ -242,7 +242,7 @@
 
       {% if editor_picks %}
       <section class="sidebar-panel" aria-labelledby="picks-heading">
-        <h2 id="picks-heading" class="sidebar-heading">برگزیده‌های سردبیر</h2>
+        <h2 id="picks-heading" class="sidebar-heading">برگزیده‌های نویسنده</h2>
         <div class="picks-list">
           {% for pick in editor_picks %}
           <article class="pick-item">
@@ -266,7 +266,7 @@
       {% endif %}
 
       <section id="about-journal" class="sidebar-panel" aria-labelledby="about-heading">
-        <h2 id="about-heading" class="sidebar-heading">درباره ژورنال</h2>
+        <h2 id="about-heading" class="sidebar-heading">درباره وبسایت</h2>
         <p class="footer-text">{{ site_settings.about_text }}</p>
       </section>
     </aside>
