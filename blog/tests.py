@@ -245,8 +245,12 @@ class BlogFrontendAndAnalyticsTests(TestCase):
         self.assertEqual(sm.status_code, 200)
         self.assertContains(sm, "xmlns:image=")
         self.assertContains(sm, "<image:image>")
+        self.assertContains(sm, "<loc>http://testserver/</loc>")
         self.assertContains(sm, self.posts[0].get_absolute_url())
         self.assertNotContains(sm, self.draft_post.get_absolute_url())
+        self.assertNotContains(sm, self.cat_seo.get_absolute_url())
+        self.assertNotContains(sm, self.cat_css.get_absolute_url())
+        self.assertNotContains(sm, self.tag_html.get_absolute_url())
 
         rb = self.client.get(reverse("blog:robots_txt"))
         self.assertEqual(rb.status_code, 200)

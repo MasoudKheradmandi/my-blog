@@ -10,7 +10,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import authenticate, login, logout
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, F, Max, Q, Sum
+from django.db.models import Count, F, Q, Sum
 from django.http import HttpRequest, HttpResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template import loader
@@ -742,18 +742,7 @@ def api_upload_media(request: HttpRequest) -> JsonResponse:
 
 @require_GET
 def sitemap_xml(request: HttpRequest) -> HttpResponse:
-    posts = (
-        Post.objects.filter(status=Post.STATUS_PUBLISHED)
-        .select_related("category")
-        .order_by("-published_at")
-    )
-    categories = Category.objects.annotate(
-        published_count=Count("posts", filter=Q(posts__status=Post.STATUS_PUBLISHED)),
-        latest_updated=Max("posts__updated_at", filter=Q(posts__status=Post.STATUS_PUBLISHED)),
-    ).filter(published_count__gt=0)
-    tags = Tag.objects.annotate(
-        published_count=Count("posts", filter=Q(posts__status=Post.STATUS_PUBLISHED))
-    ).filter(published_count__gt=0)
+    posts = Post.objects.filter(status=Post.STATUS_PUBLISHED).order_by("-published_at")
     latest_post = posts.first()
 
     return render(
@@ -761,8 +750,6 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
         "blog/sitemap.xml",
         {
             "posts": posts,
-            "categories": categories,
-            "tags": tags,
             "home_lastmod": latest_post.updated_at if latest_post else None,
             "home_url": request.build_absolute_uri(reverse("blog:home")),
         },
