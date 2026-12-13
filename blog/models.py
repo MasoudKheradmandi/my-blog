@@ -56,20 +56,34 @@ def _extract_image_dimensions(file_field) -> tuple[int, int]:
     """Return (width, height) for raster images or SVG files; fallback (1200, 750)."""
     if not file_field:
         return 1200, 750
+    was_closed = getattr(file_field, "closed", True)
+    pos = None
     try:
         ext = Path(file_field.name).suffix.lower()
+        if was_closed:
+            f = file_field.open("rb")
+        else:
+            f = file_field
+            if hasattr(f, "tell"):
+                pos = f.tell()
+            if hasattr(f, "seek"):
+                f.seek(0)
         if ext == ".svg":
-            with file_field.open("rb") as f:
-                head = f.read(2048).decode("utf-8", errors="ignore")
+            head = f.read(2048).decode("utf-8", errors="ignore")
             vb = re.search(r'viewBox=["\']\s*[\d.\-]+\s+[\d.\-]+\s+([\d.]+)\s+([\d.]+)', head)
             if vb:
                 return max(1, int(float(vb.group(1)))), max(1, int(float(vb.group(2))))
             return 1200, 750
-        with file_field.open("rb") as f:
-            with Image.open(f) as img:
-                return img.size
+        with Image.open(f) as img:
+            return img.size
     except Exception:
         return 1200, 750
+    finally:
+        if was_closed:
+            if hasattr(file_field, "close"):
+                file_field.close()
+        elif pos is not None and hasattr(file_field, "seek"):
+            file_field.seek(pos)
 
 
 class SiteSettings(models.Model):

@@ -362,6 +362,91 @@ class DashboardAndAdminTests(TestCase):
         self.assertIn("note-callout--info", created.content_html)
         self.assertEqual(created.tags.count(), 2)
 
+    def test_admin_post_cover_image_upload_and_resave(self):
+        from PIL import Image
+
+        self.client.force_login(self.staff_user)
+        post = Post.objects.create(
+            title="پست با تصویر شاخص",
+            subtitle="خلاصه تست تصویر",
+            category=self.category,
+            author=self.author,
+            content="## بخش اول\n\nمحتوا",
+            status=Post.STATUS_DRAFT,
+        )
+
+        buf = BytesIO()
+        Image.new("RGB", (960, 540), color="navy").save(buf, format="PNG")
+        png_file = SimpleUploadedFile("cover.png", buf.getvalue(), content_type="image/png")
+
+        with tempfile.TemporaryDirectory() as tmp_media:
+            with override_settings(MEDIA_ROOT=tmp_media):
+                change_url = f"/admin/blog/post/{post.pk}/change/"
+                res = self.client.post(
+                    change_url,
+                    data={
+                        "title": post.title,
+                        "slug": post.slug,
+                        "subtitle": post.subtitle,
+                        "category": self.category.pk,
+                        "author": self.author.pk,
+                        "status": Post.STATUS_DRAFT,
+                        "reading_time_minutes": 0,
+                        "cover_image": png_file,
+                        "content": post.content,
+                    },
+                )
+                self.assertEqual(res.status_code, 302)
+
+                post.refresh_from_db()
+                self.assertTrue(bool(post.cover_image))
+                self.assertEqual(post.cover_width, 960)
+                self.assertEqual(post.cover_height, 540)
+
+                # Re-saving without replacing the cover image should keep dimensions and work cleanly
+                res_resave = self.client.post(
+                    change_url,
+                    data={
+                        "title": "پست با تصویر شاخص ویرایش‌شده",
+                        "slug": post.slug,
+                        "subtitle": post.subtitle,
+                        "category": self.category.pk,
+                        "author": self.author.pk,
+                        "status": Post.STATUS_PUBLISHED,
+                        "reading_time_minutes": 0,
+                        "content": post.content,
+                    },
+                )
+                self.assertEqual(res_resave.status_code, 302)
+                post.refresh_from_db()
+                self.assertEqual(post.cover_width, 960)
+                self.assertEqual(post.cover_height, 540)
+
+                # Uploading an SVG cover image should also succeed and parse viewBox dimensions
+                svg_file = SimpleUploadedFile(
+                    "cover.svg",
+                    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"></svg>',
+                    content_type="image/svg+xml",
+                )
+                res_svg = self.client.post(
+                    change_url,
+                    data={
+                        "title": post.title,
+                        "slug": post.slug,
+                        "subtitle": post.subtitle,
+                        "category": self.category.pk,
+                        "author": self.author.pk,
+                        "status": Post.STATUS_PUBLISHED,
+                        "reading_time_minutes": 0,
+                        "cover_image": svg_file,
+                        "content": post.content,
+                    },
+                )
+                self.assertEqual(res_svg.status_code, 302)
+                post.refresh_from_db()
+                self.assertEqual(post.cover_width, 1280)
+                self.assertEqual(post.cover_height, 720)
+
     def test_favicon_served_and_linked_in_templates(self):
         from django.conf import settings
 
